@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="ko" data-season="newyear">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07090f" />
+  <meta name="description" content="R.I.P Western Bar — SEOHYEON · 2027 NEW YEAR EDITION digital cocktail menu (KO/EN/ES/JA/ZH)" />
+  <meta property="og:title" content="R.I.P — 2027 NEW YEAR EDITION" />
+  <meta property="og:description" content="서현 R.I.P 웨스턴 바 2027 새해 버전 디지털 메뉴판" />
+  <meta property="og:image" content="./images/hero-2027.jpg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/png" href="./images/logo-rip.png" />
+  <title>R.I.P — Western Bar · 2027 New Year Edition</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'GmarketSans';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansLight.woff') format('woff');
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'GmarketSans';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'GmarketSans';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      /* Warm Dark Walnut Wood + Brighter Lounge Cobalt Blue */
+      --bg-outer: #07090f;
+      --bg-canvas: #0c1018;
+      --bg-wood: #141a28;
+      --bg-wood-hover: #1c2436;
+      --line: rgba(243, 217, 153, 0.14);
+      --line-strong: rgba(243, 217, 153, 0.30);
+
+      --ink-1: #f6f1e4;
+      --ink-2: rgba(246, 241, 228, 0.80);
+      --ink-3: rgba(246, 241, 228, 0.54);
+
+      /* 2027 Champagne Gold */
+      --gold: #F3D999;
+      --gold-dim: rgba(212, 175, 55, 0.16);
+      --gold-line: rgba(243, 217, 153, 0.55);
+
+      /* Season subtle ink */
+      --season-ink: #F3D999;
+      --season-dim: rgba(212, 175, 55, 0.14);
+
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --font-display: 'GmarketSans', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', sans-serif;
+      --font-body: 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    [data-season="newyear"] { --season-ink: #F3D999; --season-dim: rgba(212, 175, 55, 0.14); }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html {
+      background: var(--bg-outer);
+      color: var(--ink-1);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    html[lang="ja"], html[lang="zh-Hans"] {
+      word-break: normal;
+      line-break: strict;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: var(--bg-outer);
+      overflow-x: hidden;
+    }
+
+    .font-display { font-family: var(--font-display); }
+
+    /* Desktop / Foldable ambient blurred backdrop (like NORDIC desktop frame) */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.22), transparent 62%), #07090f;
+    }
+    .ambient-backdrop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.1);
+      filter: blur(42px) brightness(0.42) saturate(1.05);
+      opacity: 0.85;
+      transition: opacity 320ms var(--ease-out);
+    }
+
+    /* 2027 New Year hero canvas (gold bokeh / sparkle / fireworks) */
+    .hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /*
+      Device-Adaptive Shell:
+      - Cover screen (Galaxy Fold folded 280-344px) & Phones (iPhone / Galaxy 360-440px): full-bleed 100% width
+      - Unfolded Foldables (Galaxy Fold / iPhone Duo >= 740px): architectural 2-pane split canvas (max 940px)
+    */
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    }
+    @media (min-width: 480px) and (max-width: 739px) {
+      .app-shell {
+        max-width: 440px;
+        border-left: 1px solid var(--line);
+        border-right: 1px solid var(--line);
+      }
+    }
+    @media (min-width: 740px) {
+      .app-shell {
+        max-width: 960px;
+        border-left: 1px solid var(--line);
+        border-right: 1px solid var(--line);
+      }
+    }
+
+    /* NORDIC Minimal Top Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 52px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(12, 16, 24, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* NORDIC Full-Bleed Architectural Hero */
+    .nordic-hero {
+      position: relative;
+      width: 100%;
+      height: clamp(252px, 39vh, 336px);
+      overflow: hidden;
+      background: linear-gradient(165deg, #0b1220 0%, #0a0f1a 55%, #06080d 100%);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .nordic-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+    .nordic-hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(62% 82% at 50% 42%, rgba(7, 9, 15, 0.08) 0%, rgba(7, 9, 15, 0.42) 60%, rgba(7, 9, 15, 0.82) 100%),
+        linear-gradient(180deg, rgba(7, 9, 15, 0.30) 0%, rgba(7, 9, 15, 0.08) 42%, rgba(12, 16, 24, 0.95) 100%);
+    }
+    /* NORDIC signature framed thin capsule (like PM | 3:23 21 WED) */
+    .nordic-frame-pill {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(243, 217, 153, 0.55);
+      border-radius: 3px;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      overflow: hidden;
+    }
+    .nordic-frame-pill .seg-l {
+      padding: 5px 8px;
+      background: linear-gradient(180deg, #F6E7B8 0%, #D4AF37 100%);
+      color: #10131c;
+      font-weight: 700;
+    }
+    .nordic-frame-pill .seg-r {
+      padding: 5px 10px;
+      color: #F3D999;
+      font-weight: 500;
+      background: rgba(8, 11, 18, 0.55);
+    }
+
+    /* iOS Floating Segmented Pill Switcher (오늘의 한잔 / 세부 메뉴) */
+    .tab-bar {
+      position: sticky;
+      top: 52px;
+      z-index: 35;
+      display: flex;
+      justify-content: center;
+      padding: 10px 16px;
+      background: rgba(12, 16, 24, 0.86);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .seg-pill {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+      max-width: 340px;
+      padding: 4px;
+      border-radius: 9999px;
+      background: rgba(255, 250, 242, 0.08);
+      border: 1px solid rgba(255, 250, 242, 0.14);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22);
+    }
+    .tab-indicator {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      bottom: 4px;
+      width: calc(50% - 4px);
+      border-radius: 9999px;
+      background: linear-gradient(155deg, rgba(196, 158, 62, 0.72) 0%, rgba(110, 86, 30, 0.82) 100%);
+      border: 1px solid rgba(243, 217, 153, 0.50);
+      box-shadow: inset 0 1px 0 rgba(255, 246, 215, 0.28), 0 4px 12px rgba(0, 0, 0, 0.30);
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    /* iPhone Home Screen Style 3x3 Squircle App Icon Grid */
+    .app-icon-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px 12px;
+      padding: 8px 16px 18px;
+    }
+    .app-icon-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      background: transparent;
+      border: 0;
+      padding: 2px 2px 4px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .app-squircle {
+      width: clamp(64px, 18.5vw, 76px);
+      height: clamp(64px, 18.5vw, 76px);
+      border-radius: 22.5%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      background: linear-gradient(155deg, rgba(30, 38, 56, 0.94) 0%, rgba(16, 21, 33, 0.96) 100%);
+      border: 1px solid rgba(243, 217, 153, 0.20);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 8px 18px rgba(0, 0, 0, 0.36);
+      transition: transform 150ms var(--ease-out), border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+    }
+    .app-icon-item:active .app-squircle {
+      transform: scale(0.90);
+      filter: brightness(1.08);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .app-icon-item:hover .app-squircle {
+        transform: translateY(-2px);
+        border-color: rgba(243, 217, 153, 0.45);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 22px rgba(0, 0, 0, 0.44);
+      }
+    }
+    .app-icon-item.is-selected .app-squircle {
+      background: linear-gradient(155deg, rgba(92, 72, 26, 0.92) 0%, rgba(38, 30, 16, 0.96) 100%);
+      border-color: var(--gold-line);
+      box-shadow: inset 0 1px 0 rgba(243, 217, 153, 0.30), 0 10px 22px rgba(0, 0, 0, 0.46);
+    }
+
+    /* Rounded Grouped Card for R.I.P PICK */
+    .ios-group-card {
+      margin: 0 16px 20px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: rgba(20, 26, 40, 0.72);
+    }
+    .ios-group-card .drink-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Adaptive Layout for Unfolded Foldables (Galaxy Fold / iPhone Duo >= 740px) */
+    .ios-nav-viewport {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      flex: 1;
+    }
+    .ios-pane {
+      width: 100%;
+      will-change: transform, opacity;
+    }
+    .ios-pane-pushed {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      min-height: 100%;
+      background: var(--bg-canvas);
+      transform: translate3d(0, 0, 0) scale(0.2);
+      transform-origin: center center;
+      opacity: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .ios-pane-pushed.is-active {
+      position: relative;
+      pointer-events: auto;
+    }
+    .ios-pane-root.is-behind {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      transform-origin: center top;
+      pointer-events: none;
+    }
+    .ios-dim-scrim {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Fold / Duo Unfolded Master-Detail Split (>= 740px) */
+    @media (min-width: 740px) {
+      .ios-nav-viewport {
+        display: grid;
+        grid-template-columns: 380px 1fr;
+        overflow: visible;
+      }
+      .ios-pane-root {
+        position: static !important;
+        transform: none !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        border-right: 1px solid var(--line);
+      }
+      .ios-pane-pushed {
+        position: static !important;
+        transform: none !important;
+        opacity: 1 !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+        pointer-events: auto !important;
+      }
+      .ios-dim-scrim, #ios-back-btn { display: none !important; }
+    }
+
+    /* Minimal Editorial Drink Row (Hairline separated, crisp typography) */
+    .drink-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-canvas);
+      text-align: left;
+      width: 100%;
+      transition: background-color 140ms ease, transform 110ms var(--ease-out);
+    }
+    .drink-row:active {
+      background: var(--bg-wood-hover);
+      transform: scale(0.99);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .drink-row:hover { background: var(--bg-wood); }
+    }
+
+    /* Minimal Bottom Bar (NORDIC style: clean strip, zero heavy floating bubble) */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      z-index: 45;
+      background: rgba(12, 16, 24, 0.90);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--line);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    @media (min-width: 480px) and (max-width: 739px) { .bottom-bar { max-width: 440px; } }
+    @media (min-width: 740px) { .bottom-bar { max-width: 960px; } }
+
+    .pressable {
+      cursor: pointer;
+      user-select: none;
+      transition: transform 110ms var(--ease-out), opacity 140ms ease, background-color 140ms ease;
+    }
+    .pressable:active { transform: scale(0.96); }
+
+    .view-transition {
+      transition: opacity 170ms var(--ease-out), filter 170ms var(--ease-out);
+    }
+    .view-transition.is-switching {
+      opacity: 0.38;
+      filter: blur(2px);
+    }
+    .split-list-body {
+      transition: opacity 190ms var(--ease-out), transform 220ms var(--ease-out), filter 190ms var(--ease-out);
+      will-change: transform, opacity;
+    }
+    .split-list-body.is-swapping {
+      opacity: 0.18;
+      transform: translate3d(14px, 0, 0);
+      filter: blur(2px);
+    }
+
+    /* Bottom Sheet */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 3, 6, 0.74);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms var(--ease-out);
+    }
+    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+    .bottom-sheet {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 70;
+      max-width: 520px;
+      margin: 0 auto;
+      max-height: 86dvh;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      background: var(--bg-wood);
+      border: 1px solid var(--line-strong);
+      border-bottom: none;
+      transform: translate3d(0, 105%, 0);
+      will-change: transform;
+      touch-action: none;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Fullscreen Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(4, 6, 10, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      transform: scale(0.96);
+      pointer-events: none;
+      transition: opacity 170ms var(--ease-out), transform 200ms var(--ease-out);
+    }
+    .modal-overlay.open { opacity: 1; transform: scale(1); pointer-events: auto; }
+
+    /* Toast */
+    .toast-pill {
+      position: fixed;
+      top: 62px;
+      left: 50%;
+      z-index: 100;
+      transform: translate3d(-50%, -140%, 0);
+      opacity: 0;
+      transition: transform 220ms var(--ease-out), opacity 170ms var(--ease-out);
+      pointer-events: none;
+    }
+    .toast-pill.show { transform: translate3d(-50%, 0, 0); opacity: 1; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    svg.lucide { stroke-width: 1.35; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-canvas { display: none !important; }
+      .pressable, .view-transition, .modal-overlay, .toast-pill {
+        transition: opacity 140ms ease !important;
+        transform: none !important;
+        filter: none !important;
+      }
+    }
+  
+    /* ===================== 2027 NEW YEAR EDITION ===================== */
+    .hero-content { position: relative; z-index: 3; }
+    .hero-logo { filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.55)); }
+    .hero-title-2027 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(14px, 2.5vw, 19px);
+      letter-spacing: 0.32em;
+      padding-left: 0.32em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #FBF0CE 0%, #F3D999 45%, #D4AF37 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 16px rgba(212, 175, 55, 0.30));
+      white-space: nowrap;
+    }
+    .hero-count {
+      margin-top: 9px;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: rgba(243, 217, 153, 0.72);
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-sub {
+      margin-top: 4px;
+      font-size: 10px;
+      letter-spacing: 0.20em;
+      color: rgba(246, 241, 228, 0.55);
+      text-transform: uppercase;
+    }
+    .top-2027 {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      opacity: 0.85;
+    }
+    .greeting-card {
+      position: relative;
+      width: 100%;
+      padding: 36px 26px 30px;
+      text-align: center;
+      background:
+        radial-gradient(120% 90% at 50% 0%, rgba(212, 175, 55, 0.18) 0%, rgba(20, 26, 40, 0.0) 62%),
+        linear-gradient(165deg, #121827 0%, #0c1018 55%, #07090f 100%);
+      border: 1px solid rgba(243, 217, 153, 0.36);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(243, 217, 153, 0.18);
+    }
+    .greeting-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(243, 217, 153, 0.16);
+      pointer-events: none;
+    }
+    .greeting-logo { height: 56px; width: auto; object-fit: contain; margin: 0 auto 10px; filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); }
+    .greeting-kicker { font-size: 9.5px; letter-spacing: 0.26em; color: rgba(243, 217, 153, 0.70); text-transform: uppercase; }
+    .greeting-title {
+      margin-top: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      background: linear-gradient(180deg, #FBF0CE 0%, #F3D999 45%, #D4AF37 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .greeting-divider { height: 1px; margin: 16px auto 0; max-width: 220px; background: linear-gradient(90deg, transparent, rgba(243,217,153,.55), transparent); }
+    .greeting-body { margin: 16px auto 0; max-width: 300px; font-size: 13px; line-height: 1.85; color: var(--ink-2); }
+    .greeting-stars { margin-top: 16px; color: var(--gold); letter-spacing: 0.6em; font-size: 11px; opacity: 0.85; padding-left: 0.6em; }
+    .greeting-sign { margin-top: 10px; font-size: 10.5px; letter-spacing: 0.18em; color: var(--ink-3); }
+    .gold-text { color: var(--gold); }
+  </style>
+</head>
+<body>  <!-- Midnight Ambient Backdrop (Visible on Foldables / Desktop) -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <img src="./images/hero-2027.jpg" alt="" />
+  </div>
+
+  <!-- Quiet Toast -->
+  <div id="toast" class="toast-pill px-4 py-2 bg-[#141a28] border border-[var(--line-strong)] rounded-md text-xs font-medium text-[var(--ink-1)] whitespace-nowrap">
+    <span id="toast-msg"></span>
+  </div>
+
+  <div class="app-shell">
+
+    <!-- Minimal Editorial Top Bar -->
+    <header class="top-bar">
+      <button id="logo-easter-btn" class="pressable font-display text-sm font-bold tracking-[0.38em] text-[var(--ink-1)] focus:outline-none">
+        R·I·P
+      </button>
+
+      <div class="flex items-center gap-1.5">
+        <span class="top-2027 hidden sm:inline">2027</span>
+        <!-- Compact Language Dropdown -->
+        <div class="relative">
+          <button id="lang-toggle-btn" class="pressable px-2.5 py-1.5 text-xs font-medium tracking-[0.08em] text-[var(--ink-2)] hover:text-[var(--ink-1)] flex items-center gap-1">
+            <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+            <span id="lang-current-code">KO</span>
+          </button>
+          <div id="lang-menu" class="hidden absolute right-0 mt-2 w-28 bg-[#182033] border border-[var(--line-strong)] rounded-md py-1 z-50">
+            <button data-lang="ko" class="lang-btn pressable w-full text-left px-3 py-2 text-xs hover:bg-white/5">한국어</button>
+            <button data-lang="en" class="lang-btn pressable w-full text-left px-3 py-2 text-xs hover:bg-white/5">English</button>
+            <button data-lang="es" class="lang-btn pressable w-full text-left px-3 py-2 text-xs hover:bg-white/5">Español</button>
+            <button data-lang="ja" class="lang-btn pressable w-full text-left px-3 py-2 text-xs hover:bg-white/5">日本語</button>
+            <button data-lang="zh" class="lang-btn pressable w-full text-left px-3 py-2 text-xs hover:bg-white/5">中文</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2027 NEW YEAR HERO (Bokeh / Sparkle / Fireworks canvas) -->
+    <section class="nordic-hero">
+      <img src="./images/hero-2027.jpg" alt="R.I.P 2027 New Year" class="nordic-hero-img" />
+      <div class="nordic-hero-scrim"></div>
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-content px-6 flex flex-col items-center">
+        <img src="./images/logo-rip.png" alt="R.I.P Western Bar" class="hero-logo h-14 sm:h-16 w-auto object-contain mb-2.5" />
+        <p id="hero-title" class="hero-title-2027">HAPPY NEW YEAR 2027</p>
+        <div class="mt-3 flex items-center gap-2">
+          <div class="nordic-frame-pill">
+            <span class="seg-l" id="hero-pill-left">SEOHYEON</span>
+            <span class="seg-r" id="hero-pill-right">NEW YEAR EDITION</span>
+          </div>
+          <button id="greeting-open-btn" class="pressable p-1.5 border border-[rgba(243,217,153,0.5)] rounded-[3px] bg-black/40 text-[var(--gold)] hover:text-white" title="New Year Card" aria-label="New Year Card">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <p id="hero-sub" class="hero-sub">NEW YEAR COUNTDOWN EDITION</p>
+        <p id="hero-count" class="hero-count">2027.01.01 00:00 KST · D-8</p>
+      </div>
+    </section>
+
+    <!-- iOS Floating Segmented Pill: 오늘의 한잔 / 세부 메뉴 -->
+    <nav class="tab-bar" aria-label="Menu Mode">
+      <div class="seg-pill">
+        <div id="tab-indicator" class="tab-indicator"></div>
+        <button id="tab-beginner" class="pressable relative z-10 py-2 px-3 rounded-full text-[13px] font-display font-medium tracking-[0.03em] text-[var(--ink-1)]">
+          <span id="tab-beginner-label">오늘의 한잔</span>
+        </button>
+        <button id="tab-regular" class="pressable relative z-10 py-2 px-3 rounded-full text-[13px] font-display font-medium tracking-[0.03em] text-[var(--ink-3)]">
+          <span id="tab-regular-label">세부 메뉴</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main View -->
+    <main id="main-view" class="view-transition flex-1 flex flex-col">
+
+      <!-- ================= VIEW 1: 오늘의 한잔 (3x3 + iPhone Push / Fold Split) ================= -->
+      <section id="beginner-view" class="flex-1 flex flex-col">
+        <div class="ios-nav-viewport" id="ios-nav-viewport">
+          <div id="ios-dim-scrim" class="ios-dim-scrim"></div>
+
+          <!-- LEVEL 1: 3x3 Matrix + Quiet R.I.P PICK -->
+          <div id="ios-root-pane" class="ios-pane ios-pane-root">
+            <div class="px-4 py-3.5 flex items-center justify-between">
+              <span id="matrix-caption" class="text-[11px] font-display tracking-[0.14em] text-[var(--ink-3)] uppercase">— TASTE GUIDE</span>
+              <button id="easter-egg-btn" class="pressable text-[11px] font-medium text-[var(--ink-3)] hover:text-[var(--gold)] flex items-center gap-1">
+                <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i>
+                <span id="easter-egg-label">바텐더 원어</span>
+              </button>
+            </div>
+
+            <!-- 3x3 iPhone App-Icon Grid -->
+            <div id="matrix-grid" class="app-icon-grid"></div>
+
+            <!-- Beer Quick Link (Only in Bartending Pro Mode) -->
+            <div id="pro-beer-shortcut" class="hidden border-b border-[var(--line)]">
+              <button id="pro-beer-btn" class="pressable w-full px-4 py-3 flex items-center justify-between text-xs text-[var(--ink-2)] hover:bg-[var(--bg-wood)]">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="beer" class="w-4 h-4 text-[var(--season-ink)]"></i>
+                  <span id="pro-beer-text">생맥주(하이네켄) · 병맥주(카프리·기네스·코젤다크)</span>
+                </span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-[var(--ink-3)]"></i>
+              </button>
+            </div>
+
+            <!-- Quiet R.I.P PICK List -->
+            <div class="px-4 pt-5 pb-2">
+              <span id="curation-section-title" class="text-[11px] font-display tracking-[0.14em] text-[var(--ink-3)] uppercase">— R.I.P PICK</span>
+            </div>
+            <div id="curation-list" class="ios-group-card"></div>
+          </div>
+
+          <!-- LEVEL 2: Pushed Drink List (iPhone Slide-In / Fold Right Pane) -->
+          <div id="ios-pushed-pane" class="ios-pane ios-pane-pushed">
+            <div class="px-4 py-3 border-b border-[var(--line)] flex items-center justify-between gap-2 bg-[var(--bg-canvas)]">
+              <button id="ios-back-btn" class="pressable inline-flex items-center gap-1 text-xs font-medium text-[var(--gold)]">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                <span id="ios-back-label">뒤로</span>
+              </button>
+              <div class="flex items-center gap-2 min-w-0">
+                <h2 id="pushed-title" class="font-display text-sm font-bold text-[var(--ink-1)] truncate">R.I.P PICK</h2>
+                <span id="pushed-count" class="text-xs text-[var(--ink-3)] tabular-nums">0</span>
+              </div>
+            </div>
+
+            <!-- Inline ABV Filter Strip -->
+            <div id="abv-pills" class="px-4 py-2.5 border-b border-[var(--line)] flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+
+            <!-- Minimal Drink Rows -->
+            <div id="beginner-cards" class="split-list-body"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= VIEW 2: 세부 메뉴 (Full Regular Menu) ================= -->
+      <section id="regular-view" class="hidden flex-1">
+        <!-- Minimal Search Bar -->
+        <div class="px-4 py-3 border-b border-[var(--line)] flex items-center gap-2.5">
+          <i data-lucide="search" class="w-4 h-4 text-[var(--ink-3)] shrink-0"></i>
+          <input id="regular-search" type="text" autocomplete="off"
+            class="w-full bg-transparent text-sm text-[var(--ink-1)] placeholder-[var(--ink-3)] focus:outline-none"
+            placeholder="검색" />
+          <button id="search-clear-btn" class="hidden pressable text-[var(--ink-3)] hover:text-[var(--ink-1)]">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Horizontal Category Strip -->
+        <div id="regular-cats" class="px-4 py-2.5 border-b border-[var(--line)] flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+
+        <!-- Quiet Notice -->
+        <div class="px-4 py-2.5 border-b border-[var(--line)] text-xs text-[var(--ink-3)]" id="regular-notice"></div>
+
+        <!-- Drink List -->
+        <div id="regular-cards"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Minimal Editorial Bottom Strip ("사장님~!") -->
+  <footer class="bottom-bar">
+    <div class="min-w-0">
+      <p id="footer-call-main" class="font-display text-xs sm:text-[13px] font-medium text-[var(--ink-1)] truncate"></p>
+      <p id="footer-call-sub" class="text-[11px] text-[var(--ink-3)] truncate"></p>
+    </div>
+    <button id="footer-quick-wave" class="pressable shrink-0 px-3.5 py-2 rounded-[4px] border border-[var(--line-strong)] bg-[var(--ink-1)] text-[#0d0b0a] font-display text-xs font-bold tracking-[0.04em]">
+      사장님~!
+    </button>
+  </footer>
+
+  <!-- ================= DRAG-TO-DISMISS BOTTOM SHEET ================= -->
+  <div id="sheet-backdrop" class="sheet-backdrop"></div>
+  <div id="detail-sheet" class="bottom-sheet" role="dialog" aria-modal="true" aria-hidden="true">
+    <div id="sheet-drag-handle" class="pt-3 pb-2 px-5 flex flex-col items-center cursor-grab active:cursor-grabbing shrink-0">
+      <div class="w-9 h-1 rounded-full bg-white/25"></div>
+    </div>
+    <div id="sheet-content" class="px-5 pb-8 overflow-y-auto flex-1"></div>
+  </div>
+
+  <!-- ================= 2027 NEW YEAR GREETING CARD ================= -->
+  <div id="greeting-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="max-w-md w-full flex flex-col items-center">
+      <div class="greeting-card">
+        <img src="./images/logo-rip.png" alt="R.I.P Western Bar" class="greeting-logo" />
+        <p id="greeting-kicker" class="greeting-kicker">R.I.P WESTERN BAR · SEOHYEON</p>
+        <h3 id="greeting-title" class="greeting-title">HAPPY NEW YEAR 2027</h3>
+        <div class="greeting-divider"></div>
+        <p id="greeting-body" class="greeting-body"></p>
+        <p class="greeting-stars" aria-hidden="true">✦ ✦ ✦</p>
+        <p id="greeting-sign" class="greeting-sign"></p>
+      </div>
+      <button id="greeting-close-btn" class="pressable mt-4 px-5 py-2 border border-[var(--line-strong)] text-xs font-display tracking-[0.12em] text-[var(--ink-1)]">
+        <span id="greeting-close-text">CLOSE</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= MENU PHOTO LIGHTBOX MODAL ================= -->
+  <div id="menu-photo-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="max-w-md w-full flex flex-col items-center">
+      <div class="w-full bg-[var(--bg-canvas)] border border-[var(--line-strong)] overflow-hidden">
+        <div class="px-4 py-3 border-b border-[var(--line)] flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <h3 id="menu-photo-title" class="font-display text-sm font-bold text-[var(--ink-1)] truncate"></h3>
+            <p id="menu-photo-sub" class="text-[11px] text-[var(--ink-3)] truncate"></p>
+          </div>
+          <span class="text-[10px] tracking-[0.12em] uppercase text-[var(--gold)] shrink-0">PHOTO</span>
+        </div>
+        <div class="relative min-h-[260px] max-h-[66dvh] bg-[#090807] flex items-center justify-center overflow-hidden">
+          <div id="menu-photo-loading" class="text-xs text-[var(--ink-3)] py-16"></div>
+          <img id="menu-photo-img" src="" alt="" referrerpolicy="no-referrer" class="hidden max-h-[66dvh] w-full object-contain" />
+          <div id="menu-photo-error" class="hidden px-6 py-14 text-center text-xs text-[var(--ink-3)]"></div>
+        </div>
+      </div>
+      <button id="menu-photo-close-btn" class="pressable mt-4 px-5 py-2 border border-[var(--line-strong)] text-xs font-display tracking-[0.12em] text-[var(--ink-1)]">
+        <span id="menu-photo-close-text">CLOSE</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= FULLSCREEN "SHOW TO BOSS" CARD ================= -->
+  <div id="boss-card-overlay" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="max-w-md w-full bg-[var(--bg-canvas)] border border-[var(--line-strong)] p-6 text-center">
+      <p id="boss-card-badge" class="text-[11px] tracking-[0.12em] text-[var(--ink-3)] uppercase mb-3"></p>
+      <p id="boss-card-call" class="font-display text-base font-bold text-[var(--season-ink)] mb-4"></p>
+
+      <div class="py-7 px-4 border-y border-[var(--line)] my-4">
+        <h2 id="boss-card-ko" class="font-display text-3xl sm:text-4xl font-bold text-[var(--ink-1)] leading-tight"></h2>
+        <p id="boss-card-en" class="mt-2 text-sm font-medium tracking-[0.06em] text-[var(--gold)]"></p>
+        <div id="boss-card-option-wrap" class="hidden mt-4 pt-3 border-t border-[var(--line)]">
+          <span id="boss-card-option-label" class="text-[11px] text-[var(--ink-3)] block mb-1"></span>
+          <span id="boss-card-option-val" class="text-sm font-bold text-[var(--season-ink)]"></span>
+        </div>
+      </div>
+
+      <p id="boss-card-note" class="text-xs text-[var(--ink-2)] mb-5"></p>
+      <button id="boss-card-close" class="pressable w-full py-3 bg-[var(--ink-1)] text-[#0d0b0a] font-display text-xs font-bold tracking-[0.08em]">
+        <span id="boss-card-close-label">메뉴판으로 돌아가기</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. MULTI-LANGUAGE DICTIONARY (KO, EN, ES, JA, ZH)
+    // =========================================================================
+    const I18N = {
+      ko: {
+        htmlLang: "ko", code: "KO",
+        tabBeginner: "오늘의 한잔",
+        tabRegular: "세부 메뉴",
+        matrixCaption: "— 오늘 뭐 마시지",
+        easterBtn: "바텐더 원어",
+        easterBtnOn: "쉬운 취향",
+        easterToastOn: "바텐더 시크릿 모드 (클래식 9분류)",
+        easterToastOff: "쉬운 취향 보기로 돌아왔어요",
+        proBeerText: "생맥주(하이네켄) · 병맥주(카프리·기네스·코젤다크)",
+        curationTitle: "— R.I.P PICK",
+        backLabel: "뒤로",
+        searchPlaceholder: "메뉴명, 베이스, 바텐더 검색",
+        regularNotice: "가니쉬·잔은 달라질 수 있지만 맛과 용량은 동일합니다. 메뉴판에 없는 칵테일도 문의해 주세요.",
+        footerMain: "주문은 편하게 '사장님~!' 하고 불러주세요",
+        footerSub: "모바일 주문 아님 · 자리에서 정겹게 불러주세요",
+        footerWaveBtn: "사장님~!",
+        footerWaveToast: "자리에서 편하게 '사장님~!' 하고 불러주세요",
+        showBossBtn: "사장님께 화면 보여주기 (큰 글씨)",
+        showBossSub: "주문 버튼 아님 · 대화용 큰 화면",
+        photoView: "사진 보기",
+        photoNone: "사진 없음",
+        photoLoading: "사진 불러오는 중…",
+        photoError: "사진을 불러오지 못했습니다.",
+        bossBadge: "대화용 큰 화면 · 온라인 주문 아님",
+        bossCall: "사장님~! 이걸로 주세요!",
+        bossOptLabel: "선택한 맛",
+        bossNote: "화면을 살짝 보여주며 '사장님~!' 하고 불러주세요.",
+        bossClose: "메뉴판으로 돌아가기",
+        sheetNoKiosk: "키오스크가 아니에요. 편하게 '사장님~!' 하고 불러주세요.",
+        ingredientsLabel: "재료",
+        bartenderNoteLabel: "바텐더 코멘트",
+        customFruitLabel: "과일 선택",
+        priceAsk: "매장 문의",
+        close: "닫기",
+        emptyList: "조건에 맞는 메뉴가 없어요.",
+        abv: { all: "전체", low: "도수 낮음", mid: "도수 중간", high: "도수 높음", zero: "논알콜" },
+        curations: {
+          haru: { title: "바텐더 하루 Pick 3", sub: "섹시 블루 마일드 · 도쿄 아이스티 · 갓파더" },
+          lowTasty: { title: "도수가 낮고 맛있는 칵테일", sub: "퀸 오브 베드룸 · 도화 · 동해" },
+          highTasty: { title: "도수가 높지만 맛있는 칵테일", sub: "파우스트 · 롱아일랜드 아이스티 · 와일드 플라워" },
+          visual: { title: "비쥬얼 Top 3", sub: "모히또 · 오르가즘 · 타이타닉" }
+        },
+        seasons: {}
+      },
+      en: {
+        htmlLang: "en", code: "EN",
+        tabBeginner: "Tonight's Pick",
+        tabRegular: "Full Menu",
+        matrixCaption: "— TASTE GUIDE",
+        easterBtn: "Bar Terms",
+        easterBtnOn: "Easy Taste",
+        easterToastOn: "Bartender secret mode (9 classic modifiers)",
+        easterToastOff: "Back to easy taste guide",
+        proBeerText: "Draft (Heineken) · Bottled (Cafri, Guinness, Kozel)",
+        curationTitle: "— R.I.P PICK",
+        backLabel: "Back",
+        searchPlaceholder: "Search drink, spirit, bartender",
+        regularNotice: "Garnish & glass may vary; taste and pour stay the same. Off-menu cocktails welcome.",
+        footerMain: "Just call out 'Sajangnim!' (Boss) to order",
+        footerSub: "Not a kiosk · Call us from your seat",
+        footerWaveBtn: "Sajangnim!",
+        footerWaveToast: "Wave and call out 'Sajangnim~!' from your seat",
+        showBossBtn: "Show Large Card to Boss",
+        showBossSub: "Not an order button · Large display for chatting",
+        photoView: "Photo",
+        photoNone: "No Photo",
+        photoLoading: "Loading photo…",
+        photoError: "Could not load photo.",
+        bossBadge: "DISPLAY CARD · NOT AN ONLINE ORDER",
+        bossCall: "Sajangnim~! This one, please!",
+        bossOptLabel: "Selected flavor",
+        bossNote: "Show this screen and call out 'Sajangnim~!'.",
+        bossClose: "Back to Menu",
+        sheetNoKiosk: "Not a kiosk. Just wave and call 'Sajangnim!'.",
+        ingredientsLabel: "Ingredients",
+        bartenderNoteLabel: "Bartender Note",
+        customFruitLabel: "Choose Fruit",
+        priceAsk: "Ask Boss",
+        close: "Close",
+        emptyList: "No drinks match this filter.",
+        abv: { all: "All", low: "Low ABV", mid: "Medium", high: "High ABV", zero: "Zero Proof" },
+        curations: {
+          haru: { title: "Bartender Haru Pick 3", sub: "Sexy Blue Mild · Tokyo Iced Tea · Godfather" },
+          lowTasty: { title: "Light & Tasty", sub: "Queen of Bedroom · Peach Flower · East Sea" },
+          highTasty: { title: "Strong & Tasty", sub: "Faust · Long Island Iced Tea · Wild Flower" },
+          visual: { title: "Top 3 Visuals", sub: "Mojito · Orgasm · Titanic" }
+        },
+        seasons: {}
+      },
+      es: {
+        htmlLang: "es", code: "ES",
+        tabBeginner: "Trago de Hoy",
+        tabRegular: "Carta",
+        matrixCaption: "— GUÍA DE SABOR",
+        easterBtn: "Términos Bar",
+        easterBtnOn: "Sabores",
+        easterToastOn: "Modo bartender (9 categorías clásicas)",
+        easterToastOff: "De vuelta a sabores fáciles",
+        proBeerText: "Barril (Heineken) · Botella (Cafri, Guinness, Kozel)",
+        curationTitle: "— R.I.P PICK",
+        backLabel: "Atrás",
+        searchPlaceholder: "Buscar cóctel, licor o bartender",
+        regularNotice: "El vaso puede variar; el sabor y la medida son iguales. Pregunta por cócteles fuera de carta.",
+        footerMain: "Llama con cariño: '¡Sajangnim!' (¡Jefe!)",
+        footerSub: "No es kiosco · Llámanos desde tu mesa",
+        footerWaveBtn: "¡Sajangnim!",
+        footerWaveToast: "Llama '¡Sajangnim~!' desde tu mesa",
+        showBossBtn: "Mostrar pantalla grande al Jefe",
+        showBossSub: "No es pedido · Solo agranda el nombre",
+        photoView: "Ver foto",
+        photoNone: "Sin foto",
+        photoLoading: "Cargando foto…",
+        photoError: "No se pudo cargar la foto.",
+        bossBadge: "TARJETA GRANDE · NO ES PEDIDO ONLINE",
+        bossCall: "¡Sajangnim~! ¡Este, por favor!",
+        bossOptLabel: "Opción elegida",
+        bossNote: "Muestra esta pantalla y llama '¡Sajangnim~!'.",
+        bossClose: "Volver al menú",
+        sheetNoKiosk: "No es kiosco. Solo llama '¡Sajangnim!'.",
+        ingredientsLabel: "Ingredientes",
+        bartenderNoteLabel: "Nota del Bartender",
+        customFruitLabel: "Elige fruta",
+        priceAsk: "Consultar",
+        close: "Cerrar",
+        emptyList: "Sin resultados.",
+        abv: { all: "Todo", low: "Suave", mid: "Medio", high: "Fuerte", zero: "Sin Alcohol" },
+        curations: {
+          haru: { title: "Top 3 Bartender Haru", sub: "Sexy Blue Mild · Tokyo Iced Tea · Godfather" },
+          lowTasty: { title: "Suave y Rico", sub: "Queen of Bedroom · Peach Flower · East Sea" },
+          highTasty: { title: "Fuerte y Rico", sub: "Faust · Long Island Iced Tea · Wild Flower" },
+          visual: { title: "Top 3 Visual", sub: "Mojito · Orgasm · Titanic" }
+        },
+        seasons: {}
+      },
+      ja: {
+        htmlLang: "ja", code: "JA",
+        tabBeginner: "今夜の一杯",
+        tabRegular: "全メニュー",
+        matrixCaption: "— 味から選ぶ",
+        easterBtn: "バー専門用語",
+        easterBtnOn: "やさしい味",
+        easterToastOn: "バーテンダー裏モード（クラシック9分類）",
+        easterToastOff: "やさしい味カードに戻りました",
+        proBeerText: "生(ハイネケン)・瓶(カプリ・ギネス・コゼル)",
+        curationTitle: "— R.I.P PICK",
+        backLabel: "戻る",
+        searchPlaceholder: "カクテル名・ベース酒検索",
+        regularNotice: "グラスや飾りは変わることがありますが、味と量は同じです。メニュー外もご相談ください。",
+        footerMain: "ご注文は「サジャンニム〜！（社長！）」とどうぞ",
+        footerSub: "タッチ注文ではありません・気軽に呼んでください",
+        footerWaveBtn: "サジャンニム!",
+        footerWaveToast: "「サジャンニム〜！」と気軽に呼んでください",
+        showBossBtn: "社長に見せる（大きな文字）",
+        showBossSub: "注文ボタンではありません・見せる専用",
+        photoView: "写真を見る",
+        photoNone: "写真なし",
+        photoLoading: "写真を読み込み中…",
+        photoError: "写真を読み込めませんでした。",
+        bossBadge: "見せる専用画面・オンライン注文ではありません",
+        bossCall: "サジャンニム〜！これお願いします！",
+        bossOptLabel: "選んだフルーツ",
+        bossNote: "この画面を見せて「サジャンニム〜！」とどうぞ。",
+        bossClose: "メニューに戻る",
+        sheetNoKiosk: "モバイル注文ではありません。「サジャンニム〜！」とどうぞ。",
+        ingredientsLabel: "材料",
+        bartenderNoteLabel: "バーテンダーメモ",
+        customFruitLabel: "フルーツ選択",
+        priceAsk: "店頭にて",
+        close: "閉じる",
+        emptyList: "該当するメニューがありません。",
+        abv: { all: "すべて", low: "低度数", mid: "ふつう", high: "高め", zero: "ノンアル" },
+        curations: {
+          haru: { title: "バーテンダー ハル Pick 3", sub: "Sexy Blue Mild・Tokyo Iced Tea・Godfather" },
+          lowTasty: { title: "軽くて飲みやすい", sub: "Queen of Bedroom・Peach Flower・East Sea" },
+          highTasty: { title: "強いけど美味しい", sub: "Faust・Long Island Iced Tea・Wild Flower" },
+          visual: { title: "ビジュアル Top 3", sub: "Mojito・Orgasm・Titanic" }
+        },
+        seasons: {}
+      },
+      zh: {
+        htmlLang: "zh-Hans", code: "ZH",
+        tabBeginner: "今晚一杯",
+        tabRegular: "完整酒单",
+        matrixCaption: "— 口味挑选",
+        easterBtn: "调酒专业词",
+        easterBtnOn: "通俗口味",
+        easterToastOn: "调酒师彩蛋模式（经典9大分类）",
+        easterToastOff: "已切回通俗口味",
+        proBeerText: "生啤(喜力)· 瓶装(Cafri·健力士·科泽尔黑啤)",
+        curationTitle: "— R.I.P PICK",
+        backLabel: "返回",
+        searchPlaceholder: "搜索酒名、基酒或调酒师",
+        regularNotice: "装饰与酒杯可能微调，风味与份量不变。菜单外鸡尾酒也欢迎询问。",
+        footerMain: "点单请直接喊一声“老板~！(Sajangnim!)”",
+        footerSub: "非自助点餐 · 直接招呼老板即可",
+        footerWaveBtn: "老板~!",
+        footerWaveToast: "直接喊一声“老板~！(Sajangnim!)”就行",
+        showBossBtn: "放大给老板看（大字卡）",
+        showBossSub: "不是下单按钮 · 仅用来放大酒名",
+        photoView: "查看照片",
+        photoNone: "暂无照片",
+        photoLoading: "正在加载照片…",
+        photoError: "无法加载照片。",
+        bossBadge: "大字展示卡 · 非在线下单",
+        bossCall: "老板~! (Sajangnim!) 我要这杯！",
+        bossOptLabel: "已选口味",
+        bossNote: "把屏幕给老板看，喊一声“老板~！”即可。",
+        bossClose: "返回菜单",
+        sheetNoKiosk: "非手机自助下单，直接喊一声“老板~！”就好。",
+        ingredientsLabel: "配方",
+        bartenderNoteLabel: "调酒师备注",
+        customFruitLabel: "选择水果",
+        priceAsk: "店内咨询",
+        close: "关闭",
+        emptyList: "暂无符合条件的酒款。",
+        abv: { all: "全部", low: "低度", mid: "中度", high: "高度", zero: "无酒精" },
+        curations: {
+          haru: { title: "调酒师 Haru 严选 3 款", sub: "Sexy Blue Mild · Tokyo Iced Tea · Godfather" },
+          lowTasty: { title: "低度好入口", sub: "Queen of Bedroom · Peach Flower · East Sea" },
+          highTasty: { title: "高度也好喝", sub: "Faust · Long Island Iced Tea · Wild Flower" },
+          visual: { title: "颜值 Top 3", sub: "Mojito · Orgasm · Titanic" }
+        },
+        seasons: {}
+      }
+    };
+
+
+    // =========================================================================
+    // 1-B. 2027 NEW YEAR EDITION DICTIONARY (overrides seasons + greeting card)
+    // =========================================================================
+    const I18N_2027 = {
+      ko: {
+        seasons: { newyear: { name: "2027 새해", title: "HAPPY NEW YEAR 2027", left: "SEOHYEON", right: "NEW YEAR EDITION" } },
+        heroSub: "NEW YEAR COUNTDOWN EDITION",
+        greetingBtn: "새해 인사 카드",
+        greetingKicker: "R.I.P WESTERN BAR · SEOHYEON",
+        greetingTitle: "HAPPY NEW YEAR 2027",
+        greetingBody: "2027년 새해, 복 많이 받으세요. 올 한 해도 R.I.P와 함께 좋은 밤을 채워 주세요.",
+        greetingSign: "서현 · R.I.P 웨스턴 바",
+        countdownD: "D",
+        countdownLive: "2027 IS HERE"
+      },
+      en: {
+        seasons: { newyear: { name: "New Year 2027", title: "HAPPY NEW YEAR 2027", left: "SEOHYEON", right: "NEW YEAR EDITION" } },
+        heroSub: "NEW YEAR COUNTDOWN EDITION",
+        greetingBtn: "New Year Card",
+        greetingKicker: "R.I.P WESTERN BAR · SEOHYEON",
+        greetingTitle: "HAPPY NEW YEAR 2027",
+        greetingBody: "Wishing you a bright and joyful 2027. May your nights at R.I.P be filled with good company and great drinks.",
+        greetingSign: "Seohyeon · R.I.P Western Bar",
+        countdownD: "D",
+        countdownLive: "2027 IS HERE"
+      },
+      es: {
+        seasons: { newyear: { name: "Año Nuevo 2027", title: "HAPPY NEW YEAR 2027", left: "SEOHYEON", right: "EDICIÓN AÑO NUEVO" } },
+        heroSub: "EDICIÓN CUENTA ATRÁS DE AÑO NUEVO",
+        greetingBtn: "Tarjeta de Año Nuevo",
+        greetingKicker: "R.I.P WESTERN BAR · SEOHYEON",
+        greetingTitle: "HAPPY NEW YEAR 2027",
+        greetingBody: "¡Feliz 2027! Que este año nuevo traiga noches llenas de buena compañía y grandes copas en R.I.P.",
+        greetingSign: "Seohyeon · R.I.P Western Bar",
+        countdownD: "D",
+        countdownLive: "2027 IS HERE"
+      },
+      ja: {
+        seasons: { newyear: { name: "2027 新年", title: "HAPPY NEW YEAR 2027", left: "SEOHYEON", right: "ニューイヤー エディション" } },
+        heroSub: "ニューイヤー カウントダウン エディション",
+        greetingBtn: "新年カード",
+        greetingKicker: "R.I.P WESTERN BAR · SEOHYEON",
+        greetingTitle: "HAPPY NEW YEAR 2027",
+        greetingBody: "2027年、明けましておめでとうございます。今年もR.I.Pで素敵な夜をお過ごしください。",
+        greetingSign: "ソヒョン · R.I.P ウェスタンバー",
+        countdownD: "D",
+        countdownLive: "2027 IS HERE"
+      },
+      zh: {
+        seasons: { newyear: { name: "2027 新年", title: "HAPPY NEW YEAR 2027", left: "SEOHYEON", right: "新年限定版" } },
+        heroSub: "新年倒计时限定版",
+        greetingBtn: "新年贺卡",
+        greetingKicker: "R.I.P WESTERN BAR · SEOHYEON",
+        greetingTitle: "HAPPY NEW YEAR 2027",
+        greetingBody: "2027 新年快乐！愿新的一年，R.I.P 陪你度过每一个美好的夜晚。",
+        greetingSign: "书岘 · R.I.P 西部酒吧",
+        countdownD: "D",
+        countdownLive: "2027 IS HERE"
+      }
+    };
+    Object.keys(I18N_2027).forEach((lg) => { Object.assign(I18N[lg], I18N_2027[lg]); });
+
+    // =========================================================================
+    // 2. 3x3 TASTE MATRIX & EASTER EGG BARTENDING TAXONOMY
+    // =========================================================================
+    const BEGINNER_TILES = [
+      { id: "citrus", icon: "citrus", label: { ko: "상큼·시트러스", en: "Citrus", es: "Cítrico", ja: "柑橘系", zh: "清爽柑橘" }, sub: { ko: "레몬·라임", en: "Lemon, Lime", es: "Limón", ja: "レモン", zh: "柠檬青柠" } },
+      { id: "sweet", icon: "candy", label: { ko: "달콤·부드러움", en: "Sweet", es: "Dulce", ja: "甘口", zh: "香甜顺口" }, sub: { ko: "크리미", en: "Creamy", es: "Suave", ja: "まろやか", zh: "绵密香甜" } },
+      { id: "soda", icon: "sparkles", label: { ko: "톡 쏘는 탄산", en: "Fizzy", es: "Con Gas", ja: "炭酸", zh: "清爽气泡" }, sub: { ko: "하이볼·토닉", en: "Highball", es: "Tónica", ja: "ハイボール", zh: "嗨棒汤力" } },
+      { id: "strong", icon: "flame", label: { ko: "도수 있는 잔", en: "Strong", es: "Fuerte", ja: "強め", zh: "浓郁烈口" }, sub: { ko: "클래식·위스키", en: "Classic", es: "Intenso", ja: "クラシック", zh: "经典高酒精度" } },
+      { id: "light", icon: "feather", label: { ko: "가볍고 산뜻", en: "Light", es: "Ligero", ja: "軽め", zh: "轻盈微醺" }, sub: { ko: "입문 추천", en: "Easygoing", es: "Suave", ja: "初心者向け", zh: "新手友好" } },
+      { id: "bitter", icon: "coffee", label: { ko: "묵직·쌉싸름", en: "Bitter", es: "Amargo", ja: "ほろ苦", zh: "微苦醇厚" }, sub: { ko: "네그로니", en: "Dry", es: "Seco", ja: "重厚", zh: "干爽醇厚" } },
+      { id: "fruity", icon: "cherry", label: { ko: "과일·리큐르", en: "Fruity", es: "Frutal", ja: "フルーツ", zh: "果香利口" }, sub: { ko: "복숭아·열대", en: "Tropical", es: "Melocotón", ja: "ピーチ", zh: "蜜桃热带" } },
+      { id: "zero", icon: "cup-soda", label: { ko: "논알콜", en: "Zero Proof", es: "Sin Alcohol", ja: "ノンアル", zh: "无酒精" }, sub: { ko: "에이드", en: "Mocktail", es: "0%", ja: "エイド", zh: "特调果饮" } },
+      { id: "beer", icon: "beer", label: { ko: "생맥·병맥", en: "Beer", es: "Cerveza", ja: "ビール", zh: "生啤瓶啤" }, sub: { ko: "하이네켄 외", en: "Draft & Bottle", es: "Barril", ja: "ハイネケン", zh: "喜力健力士" } }
+    ];
+
+    const PRO_TILES = [
+      { id: "strong", title: "SPIRITS", examples: "Whisky · Rum · Gin" },
+      { id: "bitter", title: "LENGTHENER", examples: "Vermouth · Sherry" },
+      { id: "fruity", title: "LIQUEUR", examples: "Cointreau · Peach" },
+      { id: "bitter", title: "AMARO", examples: "Campari · Herbal" },
+      { id: "sweet", title: "SWEETENER", examples: "Sugar · Honey · Cream" },
+      { id: "citrus", title: "ACID", examples: "Lemon · Lime" },
+      { id: "citrus", title: "MOD ACID", examples: "Grapefruit · Orange" },
+      { id: "soda", title: "SODA", examples: "Tonic · Ginger Beer" },
+      { id: "strong", title: "BITTERS", examples: "Aromatic · Shots" }
+    ];
+
+    const CATEGORIES = [
+      { id: "all", label: { ko: "전체", en: "All", es: "Todo", ja: "すべて", zh: "全部" } },
+      { id: "hidden", label: { ko: "히든 신메뉴", en: "Hidden", es: "Nuevo", ja: "隠し新", zh: "隐藏新品" } },
+      { id: "rip_only", label: { ko: "R.I.P Only", en: "R.I.P Only", es: "Solo R.I.P", ja: "R.I.P限定", zh: "R.I.P 独家" } },
+      { id: "beer", label: { ko: "맥주", en: "Beer", es: "Cerveza", ja: "ビール", zh: "啤酒" } },
+      { id: "gin", label: { ko: "진", en: "Gin", es: "Ginebra", ja: "ジン", zh: "金酒" } },
+      { id: "rum", label: { ko: "럼", en: "Rum", es: "Ron", ja: "ラム", zh: "朗姆酒" } },
+      { id: "tequila", label: { ko: "데낄라", en: "Tequila", es: "Tequila", ja: "テキーラ", zh: "龙舌兰" } },
+      { id: "vodka", label: { ko: "보드카", en: "Vodka", es: "Vodka", ja: "ウォッカ", zh: "伏特加" } },
+      { id: "whisky", label: { ko: "위스키", en: "Whisky", es: "Whisky", ja: "ウイスキー", zh: "威士忌" } },
+      { id: "brandy", label: { ko: "브랜디", en: "Brandy", es: "Brandy", ja: "ブランデー", zh: "白兰地" } },
+      { id: "shooter", label: { ko: "슈터", en: "Shooters", es: "Chupitos", ja: "ショット", zh: "子弹杯" } },
+      { id: "liqueur", label: { ko: "리큐르", en: "Liqueur", es: "Licor", ja: "リキュール", zh: "利口酒" } },
+      { id: "nonalcohol", label: { ko: "논알콜", en: "Zero", es: "Sin Alc.", ja: "ノンアル", zh: "无酒精" } },
+      { id: "side", label: { ko: "안주", en: "Side", es: "Tapas", ja: "おつまみ", zh: "小食" } }
+    ];
+
+    // =========================================================================
+    // 3. GROUNDED MENU DATA (R.I.P NOTION + USER BEER LIST)
+    // =========================================================================
+    const BADGES = {
+      "유일한 생맥주": { ko: "유일한 생맥주", en: "Draft Only", es: "Única de Barril", ja: "唯一の生ビール", zh: "唯一生啤" },
+      "병맥주": { ko: "병맥주", en: "Bottled Beer", es: "Botella", ja: "瓶ビール", zh: "瓶装啤酒" },
+      "히든 신메뉴": { ko: "히든 신메뉴", en: "Hidden New", es: "Nuevo Oculto", ja: "隠し新メニュー", zh: "隐藏新品" },
+      "창업주 고별작": { ko: "창업주 고별작", en: "Founder's Legacy", es: "Legado del Fundador", ja: "創業者シグネチャー", zh: "创始人收官作" },
+      "도수 높음": { ko: "도수 높음", en: "High ABV", es: "Alta Graduación", ja: "高アルコール", zh: "高酒精度" },
+      "75.5° 주의": { ko: "75.5° 주의", en: "75.5% Caution", es: "75.5° Cuidado", ja: "75.5度 注意", zh: "75.5° 小心" },
+      "비쥬얼 Top 3": { ko: "비쥬얼 Top 3", en: "Top 3 Visual", es: "Top 3 Visual", ja: "ビジュアル Top 3", zh: "颜值 Top 3" },
+      "하루 Pick 3": { ko: "하루 Pick 3", en: "Haru Pick 3", es: "Haru Pick 3", ja: "ハル Pick 3", zh: "Haru 严选 3" },
+      "R.I.P PICK": { ko: "R.I.P PICK", en: "R.I.P PICK", es: "R.I.P PICK", ja: "R.I.P PICK", zh: "R.I.P 推荐" },
+      "덕자 1 Pick": { ko: "덕자 1 Pick", en: "Deokja's #1 Pick", es: "Favorito #1 Deokja", ja: "ドクジャ1位", zh: "Deokja 头号推荐" },
+      "Best · 하루 Pick": { ko: "Best · 하루 Pick", en: "Best · Haru Pick", es: "Best · Haru Pick", ja: "一番人気 · ハル厳選", zh: "畅销 · Haru 严选" },
+      "입문자 추천": { ko: "입문자 추천", en: "Beginner Friendly", es: "Ideal Principiantes", ja: "初心者おすすめ", zh: "新手推荐" },
+      "6종 선택": { ko: "6종 선택", en: "6 Flavors", es: "6 Sabores", ja: "6種から選択", zh: "6种果味可选" }
+    };
+
+    const NOTES = {
+      "Bartender 실버가 일본 단골바에서 물어물어 가져온 레시피. 일본 특유의 심심함과 그 안에 들어있는 자몽, 라임, 민트의 향을 느껴보세요.": {
+        ko: "Bartender 실버가 일본 단골바에서 물어물어 가져온 레시피. 일본 특유의 심심함과 그 안에 들어있는 자몽, 라임, 민트의 향을 느껴보세요.",
+        en: "A recipe Bartender Silver brought back from a favorite bar in Japan. Enjoy its clean, understated balance with subtle grapefruit, lime, and mint.",
+        es: "Receta que el bartender Silver trajo de su bar favorito en Japón. Equilibrio limpio y sutil con pomelo, lima y menta.",
+        ja: "バーテンダー・シルバーが日本の行きつけのバーから教わったレシピ。控えめな甘さの中に広がるグレープフルーツ・ライム・ミントの香りをお楽しみください。",
+        zh: "调酒师 Silver 从日本常去的酒吧请教来的配方。感受日式清淡克制中透出的西柚、青柠与薄荷香气。"
+      },
+      "R.I.P 창업주 TERRY의 고별작.": {
+        ko: "R.I.P 창업주 TERRY의 고별작.",
+        en: "R.I.P founder Terry's signature farewell creation.",
+        es: "La creación final de despedida del fundador de R.I.P, Terry.",
+        ja: "R.I.P創業者TERRYの集大成となる一杯。",
+        zh: "R.I.P 创始人 TERRY 的收官代表作。"
+      },
+      "만취할 수 있어요! 조심!!": {
+        ko: "만취할 수 있어요! 조심!!",
+        en: "Very strong—sip slowly!",
+        es: "Muy fuerte—tómalo con calma.",
+        ja: "酔いやすいのでゆっくりどうぞ。",
+        zh: "酒劲很足，小心微醺过头哦。"
+      },
+      "Bartender 덕자의 1 Pick 칵테일": {
+        ko: "Bartender 덕자의 1 Pick 칵테일",
+        en: "Bartender Deokja's #1 favorite cocktail.",
+        es: "El cóctel favorito #1 del bartender Deokja.",
+        ja: "バーテンダー・ドクジャのイチオシカクテル。",
+        zh: "调酒师 Deokja 的头号最爱鸡尾酒。"
+      },
+      "입문자 추천": {
+        ko: "입문자 추천",
+        en: "Highly recommended for cocktail beginners.",
+        es: "Muy recomendado para principiantes.",
+        ja: "カクテル初心者の方に特におすすめです。",
+        zh: "非常推荐给刚接触鸡尾酒的新手。"
+      }
+    };
+
+    const FRUIT_OPTS = [
+      { id: "lemon", ko: "레몬", en: "Lemon", es: "Limón", ja: "レモン", zh: "柠檬" },
+      { id: "orange", ko: "오렌지", en: "Orange", es: "Naranja", ja: "オレンジ", zh: "橙子" },
+      { id: "apple", ko: "사과", en: "Apple", es: "Manzana", ja: "りんご", zh: "苹果" },
+      { id: "cranberry", ko: "크랜베리", en: "Cranberry", es: "Arándano", ja: "クランベリー", zh: "蔓越莓" },
+      { id: "grape", ko: "포도", en: "Grape", es: "Uva", ja: "ぶどう", zh: "葡萄" },
+      { id: "pineapple", ko: "파인애플", en: "Pineapple", es: "Piña", ja: "パイナップル", zh: "菠萝" }
+    ];
+
+    function tBadge(b) {
+      if (!b) return "";
+      return (BADGES[b] && BADGES[b][state.lang]) || b;
+    }
+    function tNote(n) {
+      if (!n) return "";
+      return (NOTES[n] && NOTES[n][state.lang]) || n;
+    }
+    function tFruit(id) {
+      const f = FRUIT_OPTS.find((x) => x.id === id);
+      return f ? f[state.lang] : id;
+    }
+    function tFruitBoss(id) {
+      const f = FRUIT_OPTS.find((x) => x.id === id);
+      if (!f) return id;
+      return state.lang === "ko" ? f.ko : `${f.ko} (${f[state.lang]})`;
+    }
+
+    const NOTION_PHOTOS = {"rip-rosemintic": "./images/rip-rosemintic.jpg", "rip-dontcry": "./images/rip-dontcry.jpg", "rip-mephisto": "./images/rip-mephisto.jpg", "rip-shang": "./images/rip-shang.jpg", "gin-tonic": "./images/gin-tonic.jpg", "gin-longisland": "./images/gin-longisland.jpg", "gin-paradise": "./images/gin-paradise.jpg", "gin-gimlet": "./images/gin-gimlet.jpg", "gin-martini": "./images/gin-martini.jpg", "gin-fizz": "./images/gin-fizz.jpg", "gin-amf": "./images/rip-shang.jpg", "gin-tokyo": "./images/gin-tokyo.jpg", "gin-orangeblossom": "./images/gin-orangeblossom.jpg", "gin-longbeach": "./images/gin-longbeach.jpg", "rum-tripleko": "./images/rum-tripleko.jpg", "rum-katharsis": "./images/whi-godfather.jpg", "rum-mojito": "./images/rum-mojito.jpg", "rum-frenchkiss": "./images/liq-peachcrush.jpg", "rum-cubalibre": "./images/rum-cubalibre.jpg", "rum-pinacolada": "./images/rum-pinacolada.jpg", "rum-coke": "./images/rum-coke.jpg", "rum-daiquiri": "./images/gin-gimlet.jpg", "rum-faust": "./images/rum-faust.jpg", "teq-sunrise": "./images/teq-sunrise.jpg", "teq-banana-boat": "./images/teq-banana-boat.jpg", "vod-lemonsquash": "./images/vod-lemonsquash.jpg", "vod-bluerussian": "./images/vod-bluerussian.jpg", "vod-applemartini": "./images/vod-applemartini.jpg", "vod-kamikaze": "./images/gin-gimlet.jpg", "vod-blackrussian": "./images/vod-blackrussian.jpg", "vod-sexonthebeach": "./images/vod-sexonthebeach.jpg", "whi-wildflower": "./images/whi-wildflower.jpg", "whi-jackcoke": "./images/rum-coke.jpg", "whi-manhattan": "./images/whi-manhattan.jpg", "whi-robroy": "./images/whi-manhattan.jpg", "whi-rustynail": "./images/whi-godfather.jpg", "whi-lynchburg": "./images/whi-lynchburg.jpg", "whi-godfather": "./images/whi-godfather.jpg", "whi-newyork": "./images/whi-newyork.jpg", "bra-1001": "./images/bra-1001.jpg", "bra-honeymoon": "./images/bra-honeymoon.jpg", "bra-scentofman": "./images/bra-scentofman.jpg", "bra-bb": "./images/bra-1001.jpg", "bra-stinger": "./images/bra-stinger.jpg", "bra-scentofwoman": "./images/bra-scentofman.jpg", "sho-jagerbomb": "./images/sho-jagerbomb.jpg", "liq-saltycerealmilk": "./images/liq-saltycerealmilk.jpg", "liq-titanic": "./images/liq-titanic.jpg", "liq-queen": "./images/liq-queen.jpg", "liq-cassisfrappe": "./images/liq-cassisfrappe.jpg", "liq-sexandzen": "./images/liq-sexandzen.jpg", "liq-peachcrush": "./images/liq-peachcrush.jpg", "liq-frangelicomilk": "./images/liq-frangelicomilk.jpg", "liq-eastsea": "./images/liq-eastsea.jpg", "liq-sexyblue": "./images/liq-sexyblue.jpg", "liq-scarlettohara": "./images/liq-scarlettohara.jpg", "liq-chocomint": "./images/liq-chocomint.jpg", "liq-baileysmilk": "./images/liq-baileysmilk.jpg", "liq-kahlua": "./images/liq-kahlua.jpg", "liq-peachflower": "./images/liq-peachflower.jpg", "liq-junebug": "./images/liq-junebug.jpg", "liq-orgasm": "./images/liq-orgasm.jpg", "na-mojito": "./images/rum-mojito.jpg", "na-virginpina": "./images/na-virginpina.jpg", "side-canape-tuna": "./images/side-canape-tuna.jpg", "side-canape-pizza": "./images/side-canape-pizza.jpg"};
+
+    const MENU = [{"id": "beer-heineken", "cat": "beer", "nameKo": "하이네켄 생맥주", "nameEn": "Heineken Draft", "price": null, "abv": "low", "tags": ["beer", "soda", "light"], "tint": "#d9b04c", "badge": "유일한 생맥주", "ingredients": "Heineken Draft", "desc": {"ko": "R.I.P에서 유일하게 만날 수 있는 시원하고 깔끔한 하이네켄 생맥주.", "en": "Our exclusive crisp Heineken on tap.", "es": "Exclusiva Heineken de barril, bien fría.", "ja": "R.I.P唯一の生ビール。爽快なハイネケン。", "zh": "R.I.P 唯一供应的冰爽顺滑喜力生啤。"}}, {"id": "beer-cafri", "cat": "beer", "nameKo": "카프리 (병맥주)", "nameEn": "Cafri Bottle", "price": null, "abv": "low", "tags": ["beer", "light", "soda"], "tint": "#e3c56b", "badge": "병맥주", "ingredients": "Bottled Lager", "desc": {"ko": "가볍고 청량하게 부담 없이 마시기 좋은 병맥주.", "en": "Light and refreshing Korean bottled lager.", "es": "Lager ligera y refrescante en botella.", "ja": "軽快ですっきり飲みやすい瓶ビール。", "zh": "清爽易饮的轻盈瓶装拉格啤酒。"}}, {"id": "beer-guinness", "cat": "beer", "nameKo": "기네스 (병맥주)", "nameEn": "Guinness Bottle", "price": null, "abv": "low", "tags": ["beer", "bitter"], "tint": "#6b4c3d", "badge": "병맥주", "ingredients": "Irish Dry Stout", "desc": {"ko": "묵직한 로스팅 맥아 향과 부드러운 거품의 흑맥주.", "en": "Rich roasted malt notes with a smooth stout finish.", "es": "Cerveza negra irlandesa con notas tostadas.", "ja": "香ばしいロースト香とコク深いスタウト。", "zh": "烘焙麦芽香气与绵密口感的爱尔兰黑啤。"}}, {"id": "beer-kozel", "cat": "beer", "nameKo": "코젤 다크 (병맥주)", "nameEn": "Kozel Dark Bottle", "price": null, "abv": "low", "tags": ["beer", "sweet", "bitter"], "tint": "#82543b", "badge": "병맥주", "ingredients": "Czech Dark Lager", "desc": {"ko": "은은한 캐러멜 단맛과 부드러운 목넘김의 체코 흑맥주.", "en": "Smooth Czech dark lager with subtle caramel notes.", "es": "Lager oscura checa con toque suave de caramelo.", "ja": "ほのかなカラメルの甘みのチェコ黒ビール。", "zh": "淡淡焦糖甜香、顺滑易饮的捷克黑啤。"}}, {"id": "hidden-grapefruit-mojito", "cat": "hidden", "nameKo": "자몽 모히또", "nameEn": "Grapefruit Mojito", "price": 12000, "abv": "mid", "tags": ["citrus", "soda", "light"], "tint": "#d97575", "badge": "히든 신메뉴", "ingredients": "Rum, Grapefruit, Lime, Mint, Soda", "note": "Bartender 실버가 일본 단골바에서 물어물어 가져온 레시피. 일본 특유의 심심함과 그 안에 들어있는 자몽, 라임, 민트의 향을 느껴보세요.", "desc": {"ko": "과하지 않은 깔끔함 속에 자몽·라임·민트 향이 피어나는 히든 신메뉴.", "en": "Refined mojito recipe from a bar in Japan—grapefruit, lime, and mint.", "es": "Receta secreta de Japón: pomelo, lima y menta.", "ja": "シルバーが日本のバーから教わったレシピ。控えめな甘さに柑橘とミント。", "zh": "调酒师 Silver 从日本常去酒吧请教来的隐藏配方，西柚青柠薄荷清香。"}}, {"id": "rip-rosemintic", "cat": "rip_only", "nameKo": "로민틱", "nameEn": "Rose-Mint-ic", "price": 13000, "abv": "mid", "tags": ["citrus", "fruity", "soda"], "tint": "#d47996", "ingredients": "Botanist, Mint Liqueur, Cranberry Juice, Rose Syrup", "desc": {"ko": "장미, 민트로 가득찬 꽃다발을 선물받는 느낌", "en": "Like receiving a bouquet full of rose and mint.", "es": "Como recibir un ramo lleno de rosas y menta.", "ja": "バラとミントいっぱいの花束をもらったような気持ち。", "zh": "仿佛收到一束满是玫瑰与薄荷的花束。"}}, {"id": "rip-dontcry", "cat": "rip_only", "nameKo": "울지마요", "nameEn": "Don't Cry", "price": 8000, "abv": "mid", "tags": ["sweet", "fruity", "light"], "tint": "#4da3ff", "bartender": "TERRY", "ingredients": "Tequila, Cassis, Lime Juice", "desc": {"ko": "한잔씩 슬픔을 나눠요", "en": "Share your sorrow, one glass at a time.", "es": "Comparte la tristeza, copa a copa.", "ja": "一杯ずつ、悲しみを分け合おう。", "zh": "一杯一杯，分担彼此的悲伤。"}}, {"id": "rip-mephisto", "cat": "rip_only", "nameKo": "메피스토", "nameEn": "Mephisto", "price": 9000, "abv": "high", "tags": ["strong", "bitter"], "tint": "#b84653", "bartender": "ANDY", "ingredients": "151 Rum, Blue Curacao, Apple Pucker, Lime Juice, Tonic", "desc": {"ko": "75.5도 심해 속에 숨겨진 청사과향", "en": "Green apple aroma hidden deep in 75.5% abv waters.", "es": "Aroma de manzana verde oculto en las profundidades de 75.5°.", "ja": "75.5度の深海に隠れた青リンゴの香り。", "zh": "藏在 75.5 度深海中的青苹果香。"}, "badge": "75.5° 주의"}, {"id": "rip-thatguy", "cat": "rip_only", "nameKo": "그놈", "nameEn": "That Guy", "price": 10000, "abv": "mid", "tags": ["strong", "citrus"], "tint": "#cc9349", "bartender": "ANDY", "ingredients": "151 Rum, Peach, Triple Sec, Lime Juice, Sweet & Sour Mix, Grapefruit Syrup", "desc": {"ko": "자몽에 취해..", "en": "Drunk on grapefruit…", "es": "Embriagado de pomelo…", "ja": "グレープフルーツに酔う…", "zh": "沉醉在葡萄柚里…"}}, {"id": "rip-shang", "cat": "rip_only", "nameKo": "샹년", "nameEn": "Shang-nyeon", "price": 12000, "abv": "high", "tags": ["strong", "fruity"], "tint": "#9c63c9", "bartender": "ANDY", "ingredients": "151 Rum, Blue Curaçao, Peach, Lime Juice, Sweet & Sour Mix, Apple Syrup", "desc": {"ko": "먹고 샹년이 되버릴 수 있으니 조심!", "en": "Careful—one sip and you might become a Shang-nyeon too!", "es": "¡Cuidado, puedes acabar convertido en todo un Shang-nyeon!", "ja": "飲むとシャンニョンになってしまうかも、気をつけて！", "zh": "小心，喝了可能就变成“常客”了哦！"}}, {"id": "rip-sweetrip", "cat": "rip_only", "nameKo": "달콤한 R.I.P", "nameEn": "Sweet R.I.P", "price": 11000, "abv": "low", "tags": ["sweet", "fruity", "light"], "tint": "#d984a3", "bartender": "COCO", "ingredients": "Vodka, Butterscotch, Cacao, Milk, Ice Cream", "desc": {"ko": "술과 아이스크림의 달콤한 만남", "en": "A sweet rendezvous of spirits and ice cream.", "es": "Un dulce encuentro entre el alcohol y el helado.", "ja": "お酒とアイスクリームの甘い出会い。", "zh": "酒与冰淇淋的甜蜜相遇。"}}, {"id": "rip-mrrip", "cat": "rip_only", "nameKo": "Mr. R.I.P", "nameEn": "Mr. R.I.P", "price": 20000, "abv": "high", "tags": ["strong", "bitter", "sweet"], "tint": "#a84a3c", "badge": "창업주 고별작", "bartender": "TERRY", "ingredients": "Glenfiddich 12y, Sweet & Sour Mix, Amaretto, 홍초, Tonic", "note": "R.I.P 창업주 TERRY의 고별작.", "desc": {"ko": "R.I.P 창업주의 고별작", "en": "The farewell masterpiece of R.I.P's founder.", "es": "La obra de despedida del fundador de R.I.P.", "ja": "R.I.P創業者の集大成。", "zh": "R.I.P 创始人的收官之作。"}}, {"id": "gin-tonic", "cat": "gin", "nameKo": "진토닉", "nameEn": "Gin & Tonic", "price": 8000, "abv": "low", "tags": ["soda", "citrus", "light"], "tint": "#89c9e8", "ingredients": "Gin, Tonic", "desc": {"ko": "아는 사람들은 다 아는 상쾌하고 쌉쌀한 느낌의 칵테일", "en": "A crisp, bittersweet classic known to everyone in the know.", "es": "Un clásico fresco y amargo que todos conocemos.", "ja": "知る人ぞ知る、爽快でほろ苦いクラシック。", "zh": "懂的人都懂的清爽微苦经典。"}}, {"id": "gin-longisland", "cat": "gin", "nameKo": "롱아일랜드 아이스티", "nameEn": "Long Island Iced Tea", "price": 10000, "abv": "high", "tags": ["citrus", "strong", "soda"], "curations": ["highTasty"], "tint": "#ab693a", "badge": "도수 높음", "ingredients": "Rum, Gin, Vodka, Triple Sec, Sweet & Sour Mix, Coke", "desc": {"ko": "도수가 세도 술맛이 많이 나지 않아 상큼하게 마실 수 있어요.", "en": "High in alcohol yet light on the booze taste—refreshing to the last sip.", "es": "Alta graduación pero con poco sabor a alcohol: se bebe muy refrescante.", "ja": "度数は高いのにアルコール感が少なく、さっぱり飲める。", "zh": "酒精度虽高却不太有酒味，喝起来酸爽顺口。"}}, {"id": "gin-paradise", "cat": "gin", "price": 9000, "nameKo": "파라다이스", "nameEn": "Paradise", "abv": "mid", "tags": ["fruity", "sweet", "citrus"], "tint": "#e09a55", "ingredients": "Gin, Amaretto, Orange Juice", "desc": {"ko": "달콤하고도 신선한 맛을 좋아한다면", "en": "If you love something sweet and fresh.", "es": "Si te gusta lo dulce y fresco.", "ja": "甘くてフレッシュな味が好きなら。", "zh": "如果你喜欢香甜又清新的味道。"}}, {"id": "gin-negroni", "cat": "gin", "nameKo": "네그로니", "nameEn": "Negroni", "price": 10000, "abv": "high", "tags": ["bitter", "strong"], "tint": "#bf473b", "ingredients": "Gin, Campari, Sweet Vermouth", "desc": {"ko": "진의 향과 오렌지 껍질같은 쌉쌀한 맛의 어우러짐이 매력적인 칵테일", "en": "A captivating classic where gin's aroma meets the bittersweet of orange peel.", "es": "Un clásico cautivador: aroma de ginebra con el amargor de la piel de naranja.", "ja": "ジンの香りとオレンジの皮のようなほろ苦さが調和する一杯。", "zh": "金酒香气与橙皮般微苦交融的迷人经典。"}}, {"id": "gin-gimlet", "cat": "gin", "nameKo": "김렛", "nameEn": "Gimlet", "price": 9000, "abv": "high", "tags": ["citrus", "strong"], "tint": "#c5db97", "ingredients": "Gin, Lime Juice, Sugar", "desc": {"ko": "송곳이라는 이름과 다르게, 자극적이지 않게 즐기는 진", "en": "Despite the name (a gimlet is an auger), a gentle and unaggressive way to enjoy gin.", "es": "Pese a su nombre, una forma suave y nada agresiva de disfrutar la ginebra.", "ja": "名前とは裏腹に、刺激的すぎず楽しめるジン。", "zh": "名字虽叫“钻子”，喝起来却温和不刺激的金酒。"}}, {"id": "gin-martini", "cat": "gin", "nameKo": "마티니", "nameEn": "Martini", "price": 9000, "abv": "high", "tags": ["strong", "bitter"], "tint": "#c5d4e0", "ingredients": "Gin, Dry Vermouth", "desc": {"ko": "클래식 한 잔, 올리브 한 입.", "en": "A classic glass, a bite of olive.", "es": "Un clásico en copa, un bocado de aceituna.", "ja": "クラシックな一杯、オリーブをひと口。", "zh": "一杯经典，一口橄榄。"}}, {"id": "gin-fizz", "cat": "gin", "price": 9000, "nameKo": "진 피즈", "nameEn": "Gin Fizz", "abv": "low", "tags": ["soda", "citrus", "light"], "tint": "#d9d388", "ingredients": "Gin, Lemon Juice, Sugar, Soda", "desc": {"ko": "진의 깔끔함과 피즈피즈하고 터지는 탄산", "en": "Clean gin lifted by lively, popping bubbles.", "es": "La limpieza de la ginebra con burbujas que chispean.", "ja": "ジンのすっきり感と、弾ける炭酸。", "zh": "金酒的清爽与滋滋作响的气泡。"}}, {"id": "gin-amf", "cat": "gin", "nameKo": "A.M.F", "nameEn": "Adios Mother F***er", "price": 10000, "abv": "high", "tags": ["strong", "citrus", "soda"], "tint": "#4da3ff", "ingredients": "151 Rum, Gin, Vodka, Triple Sec, Blue Curacao, Sweet & Sour Mix, Sprite", "desc": {"ko": "술향은 약하지만, 75.5도의 럼이 들어가기 때문에 방심하면 안돼요.", "en": "Low on boozy aroma, but it holds 75.5% rum—never let your guard down.", "es": "Poco aroma a alcohol, pero lleva ron de 75.5°: no te confíes.", "ja": "アルコール臭は弱いけれど75.5度のラム入り、油断は禁物。", "zh": "酒香不重，但含有 75.5 度朗姆，千万别大意。"}}, {"id": "gin-tokyo", "cat": "gin", "nameKo": "도쿄 아이스티", "nameEn": "Tokyo Iced Tea", "price": 10000, "abv": "high", "tags": ["citrus", "strong", "soda"], "curations": ["haru"], "tint": "#56bd7f", "badge": "하루 Pick 3", "ingredients": "Rum, Gin, Vodka, Triple Sec, Sweet & Sour Mix, Midori", "desc": {"ko": "롱아일랜드와 비슷하지만 콜라 대신 메론맛 술이!", "en": "Like a Long Island, but with melon liqueur instead of cola!", "es": "Similar al Long Island, pero con licor de melón en vez de cola.", "ja": "ロングアイランドに似ているけれど、コーラの代わりにメロンのお酒！", "zh": "类似长岛冰茶，但用蜜瓜利口酒代替了可乐！"}}, {"id": "gin-orangeblossom", "cat": "gin", "price": 9000, "nameKo": "오렌지 블라썸", "nameEn": "Orange Blossom", "abv": "mid", "tags": ["citrus", "fruity"], "tint": "#e0913f", "ingredients": "Gin, Orange Juice, Sugar", "desc": {"ko": "진의 쌉쌀함과 오렌지주스가 잘 어울리는", "en": "Gin's pleasant bitterness pairs beautifully with orange juice.", "es": "El amargor de la ginebra combina muy bien con el jugo de naranja.", "ja": "ジンのほろ苦さとオレンジジュースの相性がいい一杯。", "zh": "金酒的微苦与橙汁搭配得恰到好处。"}}, {"id": "gin-longbeach", "cat": "gin", "price": 10000, "nameKo": "롱 비치 아이스티", "nameEn": "Long Beach Iced Tea", "abv": "high", "tags": ["strong", "citrus", "fruity"], "tint": "#cf5f6a", "ingredients": "Rum, Gin, Vodka, Triple Sec, Sweet & Sour Mix, Cranberry Juice", "desc": {"ko": "롱아일랜드와 비슷하지만 콜라 대신 크랜베리 주스를!", "en": "Like a Long Island, but with cranberry juice instead of cola!", "es": "Similar al Long Island, pero con jugo de arándano en vez de cola.", "ja": "ロングアイランドに似ているけれど、コーラの代わりにクランベリージュース！", "zh": "类似长岛冰茶，但用蔓越莓汁代替了可乐！"}}, {"id": "rum-firstlove", "cat": "rum", "price": 9000, "nameKo": "첫사랑", "nameEn": "First Love", "abv": "low", "tags": ["sweet", "light"], "tint": "#b98d70", "ingredients": "Rum, Kahlúa, Bailey’s, Amaretto, Milk", "desc": {"ko": "씁쓸하면서도 달콤한 커피향의 첫사랑", "en": "A first love with a bittersweet coffee aroma.", "es": "Un primer amor con aroma a café, amargo y dulce.", "ja": "ほろ苦くも甘い、コーヒー香る初恋。", "zh": "带着咖啡香气的苦涩又甜蜜的初恋。"}}, {"id": "rum-tripleko", "cat": "rum", "price": 9000, "nameKo": "트리플 케이.오", "nameEn": "Triple K.O", "abv": "high", "tags": ["strong", "citrus"], "tint": "#d4654e", "badge": "75.5° 주의", "ingredients": "151 Rum, Lime Juice, Sweet & Sour Mix", "desc": {"ko": "75.5도 럼 베이스로 레몬맛이 어우러지는 칵테일", "en": "A 75.5% rum base rounded out with bright lemon.", "es": "Base de ron de 75.5° con un toque de limón.", "ja": "75.5度のラムベースにレモンの味わいが重なる一杯。", "zh": "75.5 度朗姆为基底，柠檬风味交融。"}}, {"id": "rum-bluehawaii", "cat": "rum", "nameKo": "블루 하와이", "nameEn": "Blue Hawaii", "price": 9000, "abv": "low", "tags": ["fruity", "sweet", "light"], "tint": "#48a3db", "ingredients": "Rum, Malibu, Blue Curacao, Pineapple Juice, Sweet & Sour Mix", "desc": {"ko": "코코넛맛 술과 파인애플주스가 잘어울리는 트로피컬한 칵테일", "en": "A tropical cocktail where coconut liqueur meets pineapple juice.", "es": "Cóctel tropical de licor de coco con jugo de piña.", "ja": "ココナッツのお酒とパイナップルジュースがよく合うトロピカルな一杯。", "zh": "椰子酒与菠萝汁相得益彰的热带风情鸡尾酒。"}}, {"id": "rum-katharsis", "cat": "rum", "price": 9000, "nameKo": "카타르시스", "nameEn": "Katharsis", "abv": "high", "tags": ["strong", "sweet", "citrus"], "tint": "#b04a48", "badge": "75.5° 주의", "ingredients": "151 Rum, Amaretto, Lime Juice", "desc": {"ko": "75.5도 럼과 아마레또, 라임이 폭발적으로 어우러지는 강렬한 한 잔", "en": "A 75.5% rum, Amaretto, and lime explosion.", "es": "Una explosión de ron de 75.5°, Amaretto y lima.", "ja": "75.5度ラムとアマレット、ライムが弾ける一杯。", "zh": "75.5 度朗姆、杏仁利口酒与青柠的强烈碰撞。"}}, {"id": "rum-mojito", "cat": "rum", "nameKo": "모히또", "nameEn": "Mojito", "price": 12000, "abv": "mid", "tags": ["citrus", "soda", "light"], "curations": ["visual"], "tint": "#75cca0", "badge": "비쥬얼 Top 3", "ingredients": "Lime, Apple Mint, Rum, Sugar, Sprite", "desc": {"ko": "몰디브가서 모히또 한잔 어때요?", "en": "How about a mojito—as if you were in the Maldives?", "es": "¿Qué tal un mojito, como si estuvieras en Maldivas?", "ja": "モルディブでモヒートを一杯、なんてどうですか？", "zh": "要不要来一杯像在马尔代夫喝到的莫吉托？"}}, {"id": "rum-frenchkiss", "cat": "rum", "price": 9000, "nameKo": "프렌치 키스", "nameEn": "French Kiss", "abv": "low", "tags": ["fruity", "sweet", "light"], "tint": "#d96c8a", "ingredients": "Rum, Peach, Malibu, Cranberry Juice, Sweet & Sour Mix", "desc": {"ko": "술맛보단 프루티한 칵테일", "en": "Fruity rather than boozy.", "es": "Más afrutado que a alcohol.", "ja": "お酒の味よりフルーティーなカクテル。", "zh": "比起酒味更偏果香的鸡尾酒。"}}, {"id": "rum-cubalibre", "cat": "rum", "price": 9000, "nameKo": "쿠바 리브레", "nameEn": "Cuba Libre", "abv": "low", "tags": ["soda", "sweet", "light"], "tint": "#7a4a2c", "ingredients": "Rum, Lime Juice, Coke", "desc": {"ko": "'Viva Cuba Libre' 자유 쿠바 만세!! 라는 유래가 있어요.", "en": "Its name comes from 'Viva Cuba Libre'—Long live free Cuba!", "es": "Su nombre viene de 'Viva Cuba Libre': ¡viva la Cuba libre!", "ja": "「Viva Cuba Libre」自由なキューバ万歳！という由来があります。", "zh": "名字源自“Viva Cuba Libre”，意为自由的古巴万岁！"}}, {"id": "rum-pinacolada", "cat": "rum", "nameKo": "피나콜라다", "nameEn": "Piña Colada", "price": 12000, "abv": "low", "tags": ["sweet", "fruity", "light"], "tint": "#e3d6b8", "ingredients": "Rum, Pina Mix", "desc": {"ko": "열대과일 좋아하시는 분들이 슬러쉬 드시듯 드실 수 있어요.", "en": "For tropical fruit lovers—drink it like a slushie.", "es": "Para los amantes de la fruta tropical: como un granizado.", "ja": "トロピカルフルーツ好きにはスラッシュ感覚でどうぞ。", "zh": "喜欢热带水果的朋友可以像喝冰沙一样享用。"}}, {"id": "rum-coke", "cat": "rum", "nameKo": "럼콕", "nameEn": "Rum & Coke", "price": 8000, "abv": "low", "tags": ["soda", "sweet", "light"], "tint": "#6e3e28", "ingredients": "Rum, Coke", "desc": {"ko": "콜라 러버를 위한 칵테일", "en": "A cocktail for cola lovers.", "es": "Un cóctel para amantes de la cola.", "ja": "コーラ好きのためのカクテル。", "zh": "为可乐爱好者准备的鸡尾酒。"}}, {"id": "rum-bluesapphire", "cat": "rum", "price": 9000, "nameKo": "블루 사파이어", "nameEn": "Blue Sapphire", "abv": "low", "tags": ["fruity", "soda", "light"], "tint": "#3f8ed6", "ingredients": "Rum, Peach, Malibu, Blue Curacao, Lime Juice, Sprite", "desc": {"ko": "파란색이 점차 퍼져나가는 칵테일", "en": "Watch the blue slowly bloom in the glass.", "es": "El azul se va extendiendo poco a poco en la copa.", "ja": "青い色がふわっと広がっていく一杯。", "zh": "蓝色在杯中缓缓晕染开来的鸡尾酒。"}}, {"id": "rum-daiquiri", "cat": "rum", "nameKo": "다이키리", "nameEn": "Daiquiri", "price": 9000, "abv": "mid", "tags": ["citrus", "light"], "tint": "#d2dfb7", "ingredients": "Rum, Lime Juice, Sugar", "desc": {"ko": "해밍웨이의 최애 칵테일", "en": "Hemingway's favorite cocktail.", "es": "El cóctel favorito de Hemingway.", "ja": "ヘミングウェイの大好きなカクテル。", "zh": "海明威最爱的鸡尾酒。"}}, {"id": "rum-faust", "cat": "rum", "nameKo": "파우스트", "nameEn": "Faust", "price": 9000, "abv": "high", "tags": ["strong", "sweet"], "curations": ["highTasty"], "tint": "#b54141", "badge": "75.5° 주의", "ingredients": "151 Rum, Cassis, Peach, Malibu, Lime Juice", "note": "만취할 수 있어요! 조심!!", "desc": {"ko": "75.5도 럼 베이스로 산딸기, 복숭아, 코코넛맛이 어우러지는 칵테일", "en": "A 75.5% rum base with raspberry, peach, and coconut notes.", "es": "Base de ron de 75.5° con frambuesa, melocotón y coco.", "ja": "75.5度のラムベースにラズベリー、桃、ココナッツが重なる一杯。", "zh": "75.5 度朗姆为基底，山莓、蜜桃与椰子风味交织。"}}, {"id": "rum-naojip", "cat": "rum", "nameKo": "나.오.집 (나 오늘 집에 안 갈래)", "nameEn": "I'm Not Going Home Tonight", "price": 9000, "abv": "high", "tags": ["strong", "fruity"], "tint": "#cc6c56", "badge": "75.5° 주의", "ingredients": "151 Rum, Banana, Peach, Lime Juice", "desc": {"ko": "75.5도 럼 베이스로 바나나, 복숭아맛이 어우러지는 칵테일", "en": "A 75.5% rum base with banana and peach notes.", "es": "Base de ron de 75.5° con plátano y melocotón.", "ja": "75.5度のラムベースにバナナと桃の味わい。", "zh": "75.5 度朗姆为基底，香蕉与蜜桃风味交融。"}}, {"id": "teq-margarita-classic", "cat": "tequila", "nameKo": "클래식 마가리타", "nameEn": "Classic Margarita", "price": 14000, "abv": "high", "tags": ["citrus", "strong"], "tint": "#cfdc8e", "ingredients": "Tequila, Triple Sec, Lime Juice", "desc": {"ko": "연인 마가리타를 그리워 하며..", "en": "Longing for my love, Margarita…", "es": "Extrañando a mi amada Margarita…", "ja": "愛しいマルガリータを恋いながら…", "zh": "怀念着恋人玛格丽特…"}}, {"id": "teq-margarita-frozen", "cat": "tequila", "nameKo": "프로즌 마가리타", "nameEn": "Frozen Margarita", "price": 11000, "abv": "mid", "tags": ["citrus", "light"], "tint": "#c5de9e", "ingredients": "Tequila, Triple Sec, Lime Juice, Sweet & Sour Mix", "desc": {"ko": "데킬라를 상큼하게 슬러쉬처럼 먹는다면", "en": "A refreshing way to enjoy tequila—frozen like a slushie.", "es": "Si quieres disfrutar el tequila fresco, como un granizado.", "ja": "テキーラを爽やかに、スラッシュのように飲むなら。", "zh": "把龙舌兰喝成清爽冰沙。"}}, {"id": "teq-mockingbird", "cat": "tequila", "price": 9000, "nameKo": "모킹버드", "nameEn": "Mockingbird", "abv": "mid", "tags": ["citrus", "light", "fruity"], "tint": "#8fc98a", "ingredients": "Tequila, Mint, Lime Juice", "desc": {"ko": "데킬라와 민트의 조화", "en": "The harmony of tequila and mint.", "es": "La armonía del tequila y la menta.", "ja": "テキーラとミントの調和。", "zh": "龙舌兰与薄荷的和谐。"}}, {"id": "teq-sunrise", "cat": "tequila", "nameKo": "데낄라 선라이즈", "nameEn": "Tequila Sunrise", "price": 9000, "abv": "low", "tags": ["fruity", "sweet", "light"], "tint": "#e0774c", "ingredients": "Tequila, Orange Juice, Grenadine Syrup", "desc": {"ko": "석류시럽이 일출처럼 타고 내려오는 칵테일", "en": "Grenadine sinks like a sunrise in the glass.", "es": "El sirope de granada baja como un amanecer.", "ja": "ザクロシロップが日の出のように沈んでいく一杯。", "zh": "石榴糖浆如日出般缓缓沉入杯中。"}}, {"id": "teq-matador", "cat": "tequila", "price": 9000, "nameKo": "마타도르", "nameEn": "Matador", "abv": "mid", "tags": ["citrus", "fruity", "light"], "tint": "#d8c25c", "ingredients": "Tequila, Lime Juice, Pineapple Juice", "desc": {"ko": "데킬라가 어렵다면, 파인애플주스가 도와줄거에요", "en": "If tequila feels like a lot, pineapple juice is here to help.", "es": "Si el tequila se te hace difícil, el jugo de piña te ayuda.", "ja": "テキーラが苦手なら、パイナップルジュースが助けてくれます。", "zh": "如果觉得龙舌兰难入口，菠萝汁会帮你的。"}}, {"id": "teq-banana-boat", "cat": "tequila", "price": 9000, "nameKo": "바나나 보트", "nameEn": "Banana Boat", "abv": "mid", "tags": ["fruity", "sweet", "light"], "tint": "#e0c15a", "ingredients": "Tequila, Banana, Lime Juice", "desc": {"ko": "데킬라와 바나나술의 묘한 조화", "en": "An intriguing pairing of tequila and banana liqueur.", "es": "Una curiosa combinación de tequila y licor de plátano.", "ja": "テキーラとバナナのお酒の妙な調和。", "zh": "龙舌兰与香蕉酒的奇妙组合。"}}, {"id": "vod-whiterussian", "cat": "vodka", "price": 9000, "nameKo": "화이트 러시안", "nameEn": "White Russian", "abv": "mid", "tags": ["sweet", "strong"], "tint": "#b89b7e", "ingredients": "Kahlúa, Vodka, Milk", "desc": {"ko": "커피 리큐르 깔루아와 보드카에 부드러운 밀크를 더한 클래식", "en": "The creamy classic of Kahlúa, vodka, and milk.", "es": "El clásico cremoso de Kahlúa, vodka y leche.", "ja": "カルーアとウォッカにまろやかなミルクを加えたクラシック。", "zh": "咖啡利口酒、伏特加与顺滑牛奶调成的经典。"}}, {"id": "vod-lemonsquash", "cat": "vodka", "price": 12000, "nameKo": "레몬 스쿼시", "nameEn": "Lemon Squash", "abv": "low", "tags": ["citrus", "soda", "light"], "tint": "#e3cf5c", "ingredients": "Lemon, Vodka, Lime Juice, Sugar, Sprite", "desc": {"ko": "레몬 한통이 들어가는 새콤달콤한 칵테일", "en": "A sweet-and-sour cocktail with a whole lemon's worth of juice.", "es": "Cóctel agridulce con el jugo de un limón entero.", "ja": "レモン1個分が入る、甘酸っぱいカクテル。", "zh": "用掉一整颗柠檬的酸甜鸡尾酒。"}}, {"id": "vod-bluerussian", "cat": "vodka", "price": 9000, "nameKo": "블루 러시안", "nameEn": "Blue Russian", "abv": "mid", "tags": ["fruity", "sweet", "citrus"], "tint": "#4f9be0", "ingredients": "Vodka, Triple Sec, Peach, Blue Curacao, Lime Juice", "desc": {"ko": "카미카제나 코스모폴리탄보다 조금 더 단 것이 먹고싶다면!", "en": "When you want something sweeter than a Kamikaze or Cosmopolitan!", "es": "¡Si quieres algo más dulce que un Kamikaze o un Cosmopolitan!", "ja": "カミカゼやコスモポリタンより少し甘いものが欲しいときに！", "zh": "想喝比神风、大都会更甜一点的时候！"}}, {"id": "vod-badgirl", "cat": "vodka", "price": 9000, "nameKo": "나쁜 여자", "nameEn": "Bad Girl", "abv": "low", "tags": ["fruity", "sweet", "light"], "tint": "#d0678f", "ingredients": "Vodka, Lime Juice, Cranberry Juice, Rose Syrup", "desc": {"ko": "장미향과 부담스럽지 않은 단맛이 매력적인", "en": "Charmingly rose-scented, with a sweetness that never feels heavy.", "es": "Atractiva por su aroma a rosa y una dulzura ligera.", "ja": "バラの香りと重くない甘さが魅力。", "zh": "玫瑰香气与不腻人的甜味是它的魅力。"}}, {"id": "vod-applemartini", "cat": "vodka", "nameKo": "애플 마티니", "nameEn": "Apple Martini", "price": 12000, "abv": "mid", "tags": ["fruity", "citrus"], "tint": "#95cf70", "ingredients": "Apple, Vodka, Lime Juice, Apple Pucker, Apple Syrup", "desc": {"ko": "직접 사과를 빻아서 만드는 진한향이 일품인 칵테일", "en": "The deep aroma of fresh apple crushed to order is the highlight.", "es": "Su aroma intenso, hecho con manzana fresca machacada al momento.", "ja": "りんごを直接すりおろして作る、濃厚な香りが自慢。", "zh": "现榨苹果带来的浓郁果香是一绝。"}}, {"id": "vod-badboy", "cat": "vodka", "price": 9000, "nameKo": "나쁜 남자", "nameEn": "Bad Boy", "abv": "mid", "tags": ["sweet", "fruity"], "tint": "#8b3a54", "ingredients": "Vodka, Cassis, Lime Juice, Sugar", "desc": {"ko": "복분자향이 나는 달달한 칵테일", "en": "A sweet cocktail with black raspberry aroma.", "es": "Un cóctel dulce con aroma de mora negra.", "ja": "黒いちごのような香りの甘いカクテル。", "zh": "带着覆盆子香气的甜味鸡尾酒。"}}, {"id": "vod-screwdriver", "cat": "vodka", "price": 9000, "nameKo": "스크류 드라이버", "nameEn": "Screw Driver", "abv": "low", "tags": ["citrus", "fruity", "light"], "tint": "#e2913f", "ingredients": "Vodka, Orange Juice", "desc": {"ko": "깔끔한 오렌지맛이 좋은 칵테일", "en": "A clean, bright orange cocktail.", "es": "Un cóctel de naranja limpio y agradable.", "ja": "すっきりしたオレンジ味のカクテル。", "zh": "清爽橙味的鸡尾酒。"}}, {"id": "vod-mule", "cat": "vodka", "nameKo": "모스코 뮬", "nameEn": "Moscow Mule", "price": 9000, "abv": "low", "tags": ["soda", "citrus", "light"], "tint": "#c7a763", "ingredients": "Vodka, Lime Juice, Ginger Ale", "desc": {"ko": "알콜향이 강하지 않고, 진저에일 맛이 두드러져서 편하게 마시기 좋은", "en": "Not strongly boozy; bright ginger ale makes it easy to sip.", "es": "Poco aroma a alcohol y con un marcado ginger ale, fácil de beber.", "ja": "アルコール感は強くなく、ジンジャーエールが引き立つ飲みやすい一杯。", "zh": "酒味不冲，姜汁汽水风味突出，轻松好入口。"}}, {"id": "vod-kamikaze", "cat": "vodka", "price": 9000, "nameKo": "카미카제", "nameEn": "Kamikaze", "abv": "high", "tags": ["citrus", "strong"], "tint": "#c9d982", "ingredients": "Vodka, Triple Sec, Lime Juice", "desc": {"ko": "도수는 좀 있지만 상큼하게 먹을 수 있어 취향을 타지 않는 칵테일", "en": "A little strong, but so refreshing that almost anyone enjoys it.", "es": "Tiene algo de graduación, pero es tan refrescante que gusta a casi todos.", "ja": "度数はそこそこあるけれど、さっぱり飲めて好みを選ばない。", "zh": "度数有一点，但酸爽易饮，不挑口味。"}}, {"id": "vod-cosmo", "cat": "vodka", "nameKo": "코스모폴리탄", "nameEn": "Cosmopolitan", "price": 9000, "abv": "mid", "tags": ["citrus", "fruity"], "tint": "#d45d82", "ingredients": "Vodka, Triple Sec, Lime Juice, Cranberry Juice", "desc": {"ko": "카미카제에 크랜베리주스를 넣어 상큼함을 조금 더 높인 칵테일", "en": "A Kamikaze with cranberry juice for an extra burst of tartness.", "es": "Un Kamikaze con jugo de arándano que añade más frescura.", "ja": "カミカゼにクランベリージュースを加え、爽やかさを増した一杯。", "zh": "在神风里加入蔓越莓汁，酸爽更进一步。"}}, {"id": "vod-blackrussian", "cat": "vodka", "nameKo": "블랙 러시안", "nameEn": "Black Russian", "price": 8000, "abv": "high", "tags": ["strong", "sweet", "bitter"], "tint": "#543828", "ingredients": "Kahlúa, Vodka", "desc": {"ko": "커피맛 술에 도수를 더해 달콤하게 취할 수 있는 칵테일", "en": "Coffee liqueur plus vodka—a sweet way to get tipsy.", "es": "Licor de café más vodka: emborracharse dulcemente.", "ja": "コーヒー味のお酒に度数をプラス、甘く酔える一杯。", "zh": "咖啡利口酒加上伏特加，甜甜蜜蜜地微醺。"}}, {"id": "vod-sexonthebeach", "cat": "vodka", "price": 9000, "nameKo": "섹스 온 더 비치", "nameEn": "Sex on the Beach", "abv": "mid", "tags": ["fruity", "sweet"], "tint": "#e06070", "ingredients": "Vodka, Midori, Cassis, Pineapple Juice, Cranberry Juice", "desc": {"ko": "달달한 술들이 많이 들어가지만 의외로 달지 않은 칵테일", "en": "Lots of sweet liqueurs go in, yet it's surprisingly not sweet.", "es": "Lleva muchos licores dulces, pero sorprendentemente no es dulce.", "ja": "甘いお酒がたくさん入るのに、意外と甘くない一杯。", "zh": "加了不少甜酒，却意外地不甜。"}}, {"id": "whi-wildflower", "cat": "whisky", "nameKo": "와일드 플라워", "nameEn": "Wild Flower", "price": 9000, "abv": "high", "tags": ["strong", "citrus", "sweet"], "curations": ["highTasty"], "tint": "#c7794a", "badge": "R.I.P PICK", "ingredients": "Wild Turkey, Peach, Banana, Lime Juice", "desc": {"ko": "와일드터키에 복숭아맛, 바나나맛이 섞여 가볍게 드실 수 있는 칵테일", "en": "Wild Turkey with peach and banana—a light, easy whisky cocktail.", "es": "Wild Turkey con melocotón y plátano: ligero y fácil de beber.", "ja": "ワイルドターキーに桃とバナナの味わい、軽く飲める一杯。", "zh": "野火鸡威士忌混入蜜桃与香蕉风味，轻松易饮。"}}, {"id": "whi-jackcoke", "cat": "whisky", "price": 9000, "nameKo": "잭콕", "nameEn": "JackCoke", "abv": "low", "tags": ["soda", "sweet", "light"], "tint": "#7a4a2c", "ingredients": "Jack Daniel’s, Coke", "desc": {"ko": "보편적인 잭콕! 달달해요! 맛있어요!", "en": "The classic Jack & Coke! Sweet! Tasty!", "es": "¡El clásico Jack con cola! ¡Dulce! ¡Rico!", "ja": "定番のジャックコーク！甘くて美味しい！", "zh": "经典的杰克可乐！甜甜的！好喝！"}}, {"id": "whi-manhattan", "cat": "whisky", "nameKo": "맨해튼", "nameEn": "Manhattan", "price": 10000, "abv": "high", "tags": ["strong", "bitter"], "tint": "#943333", "ingredients": "Bourbon Whisky, Sweet Vermouth, Angostura Bitters", "desc": {"ko": "칵테일의 여왕이라고 불리는 칵테일", "en": "Known as the queen of cocktails.", "es": "Llamado la reina de los cócteles.", "ja": "カクテルの女王と呼ばれる一杯。", "zh": "被称为“鸡尾酒女王”的经典。"}}, {"id": "whi-siciliankiss", "cat": "whisky", "price": 8000, "nameKo": "시실리안 키스", "nameEn": "Sicilian Kiss", "abv": "mid", "tags": ["sweet", "strong"], "tint": "#c9873f", "ingredients": "Southern Comfort, Amaretto", "desc": {"ko": "위스키에 과일들을 넣어 만든 서던컴포트에 달달한 아몬드향이 추가된 칵테일", "en": "Southern Comfort, a fruit-infused whisky, with sweet almond aroma added.", "es": "Southern Comfort, whisky con frutas, con dulce aroma a almendra.", "ja": "フルーツを加えたサザンカンフォートに、甘いアーモンドの香りをプラス。", "zh": "在果香威士忌南方安逸中加入香甜的杏仁气息。"}}, {"id": "whi-robroy", "cat": "whisky", "price": 10000, "nameKo": "롭 로이", "nameEn": "Rob Roy", "abv": "high", "tags": ["strong", "bitter"], "tint": "#9c4036", "ingredients": "Scotch Whisky, Sweet Vermouth, Angostura Bitters", "desc": {"ko": "맨하탄과 비슷하지만 버번 위스키 대신 스카치 위스키가 들어간 칵테일", "en": "Like a Manhattan, but with Scotch whisky instead of bourbon.", "es": "Como un Manhattan, pero con whisky escocés en lugar de bourbon.", "ja": "マンハッタンに似ているけれど、バーボンの代わりにスコッチを使用。", "zh": "类似曼哈顿，但用苏格兰威士忌代替了波本。"}}, {"id": "whi-rustynail", "cat": "whisky", "price": 9000, "nameKo": "러스티 네일", "nameEn": "Rusty Nail", "abv": "high", "tags": ["strong", "sweet"], "tint": "#b07a3a", "ingredients": "Whisky, Drambuie", "desc": {"ko": "위스키에 꿀로만든 드람뷔가 들어가 풍미를 높여주는 칵테일", "en": "Whisky heightened by Drambuie, a honey-based liqueur.", "es": "Whisky realzado con Drambuie, un licor a base de miel.", "ja": "ウイスキーに蜂蜜で作られたドランブイが加わり風味を高める一杯。", "zh": "威士忌加入蜂蜜酿制的杜林标，风味更上一层。"}}, {"id": "whi-lynchburg", "cat": "whisky", "price": 12000, "nameKo": "린치버그 레몬에이드", "nameEn": "Lynchburg Lemonade", "abv": "low", "tags": ["citrus", "soda", "light"], "tint": "#dcc45e", "ingredients": "Lemon, Jack Daniel’s, Triple Sec, Lime Juice, Sweet & Sour Mix, Sugar, Sprite", "desc": {"ko": "잭다니엘의 향이 은은하게 나면서 레몬에이드처럼 가볍게 마실 수 있는 칵테일", "en": "A light lemonade-like drink with a subtle Jack Daniel's aroma.", "es": "Ligero como una limonada, con un sutil aroma de Jack Daniel's.", "ja": "ジャックダニエルの香りがほんのり、レモネードのように軽く飲める一杯。", "zh": "隐约透出杰克丹尼香气，像柠檬水一样清爽易饮。"}}, {"id": "whi-godfather", "cat": "whisky", "nameKo": "갓파더", "nameEn": "Godfather", "price": 8000, "abv": "high", "tags": ["strong", "sweet"], "curations": ["haru"], "tint": "#b87439", "badge": "하루 Pick 3", "ingredients": "Whisky, Amaretto", "desc": {"ko": "위스키와 아몬드향나는 아마레또가 들어가는 아주 베이직한 칵테일", "en": "A very basic classic: whisky with almond-scented Amaretto.", "es": "Un clásico muy básico: whisky con Amaretto de aroma a almendra.", "ja": "ウイスキーにアーモンド香るアマレットが入る、とてもベーシックな一杯。", "zh": "威士忌加杏仁香的阿玛雷托，非常基础的一款经典。"}}, {"id": "whi-glenfiddich", "cat": "whisky", "nameKo": "글렌피딕 하이볼", "nameEn": "Glenfiddich Highball", "price": 17000, "abv": "mid", "tags": ["soda", "strong"], "tint": "#d4a553", "ingredients": "Glenfiddich, Lime Juice, Sparkling Water", "desc": {"ko": "글렌피딕의 향은 헤치지 않으면서 음료처럼 드실 수 있는 칵테일", "en": "Keeps Glenfiddich's aroma intact while drinking as easily as a soft drink.", "es": "Mantiene el aroma de Glenfiddich intacto y se bebe como un refresco.", "ja": "グレンフィディックの香りを損なわず、飲み物のようにすいすい飲める。", "zh": "不破坏格兰菲迪的香气，像饮料一样轻松易饮。"}}, {"id": "whi-suntory", "cat": "whisky", "nameKo": "산토리 하이볼", "nameEn": "Suntory Highball", "price": 10000, "abv": "low", "tags": ["soda", "light", "citrus"], "tint": "#dbb965", "ingredients": "Suntory Whisky, Tonic Water", "desc": {"ko": "하이볼의 원조격인 산토리하이볼!", "en": "The original highball—Suntory Highball!", "es": "¡El highball original: Suntory Highball!", "ja": "ハイボールの元祖的存在、サントリーハイボール！", "zh": "嗨棒的原点——三得利嗨棒！"}}, {"id": "whi-newyork", "cat": "whisky", "price": 9000, "nameKo": "뉴욕", "nameEn": "New York", "abv": "mid", "tags": ["citrus", "strong", "sweet"], "tint": "#d0764a", "ingredients": "Bourbon Whisky, Lime Juice, Grenadine Syrup, Sugar", "desc": {"ko": "버번위스키를 더 가볍게 드실 수 있는 칵테일", "en": "A lighter way to enjoy bourbon whisky.", "es": "Una forma más ligera de disfrutar el bourbon.", "ja": "バーボンウイスキーをより軽やかに楽しめる一杯。", "zh": "让波本威士忌喝起来更轻快的鸡尾酒。"}}, {"id": "bra-applecar", "cat": "brandy", "price": 9000, "nameKo": "애플카", "nameEn": "Apple Car", "abv": "mid", "tags": ["citrus", "fruity"], "tint": "#d3a24a", "ingredients": "Brandy, Triple Sec, Lemon Juice", "desc": {"ko": "브랜디향이 나면서도 레몬주스의 상큼함의 조화가 좋아서 깔끔하게 먹을 수 있는 칵테일", "en": "Brandy aroma balanced with tart lemon juice—clean and refreshing.", "es": "Aroma a brandy con la acidez del jugo de limón: limpio y refrescante.", "ja": "ブランデーの香りとレモンの酸味のバランスがよく、すっきり飲める一杯。", "zh": "白兰地香气与柠檬汁的酸爽平衡，喝起来很清爽。"}}, {"id": "bra-1001", "cat": "brandy", "nameKo": "천일야화", "nameEn": "One Thousand and One Night", "price": 13000, "abv": "high", "tags": ["strong", "bitter", "sweet"], "tint": "#9e4933", "ingredients": "Brandy, Benedictine, Grand Marnier, 151 Rum", "desc": {"ko": "브랜디향, 허브향, 시트러스향이 섞여 향이 폭발해요", "en": "An explosion of brandy, herbal, and citrus aromas.", "es": "Una explosión de aromas a brandy, hierbas y cítricos.", "ja": "ブランデー、ハーブ、シトラスの香りが混ざり合って爆発する。", "zh": "白兰地、草本与柑橘香气交织爆发。"}}, {"id": "bra-honeymoon", "cat": "brandy", "nameKo": "허니문", "nameEn": "Honeymoon", "price": 9000, "abv": "mid", "tags": ["fruity", "sweet", "citrus"], "tint": "#d9a955", "ingredients": "Apple Brandy, Benedictine, Triple Sec, Lemon Juice", "desc": {"ko": "애플브랜디의 달콤함 + 베네딕틴 허브향의 향긋함 + 레몬주스의 상큼함", "en": "Sweet apple brandy + fragrant Benedictine herbs + bright lemon juice.", "es": "Dulce brandy de manzana + aromáticas hierbas Benedictine + limón fresco.", "ja": "アップルブランデーの甘さ＋ベネディクティンの草花の香り＋レモンの爽やかさ。", "zh": "苹果白兰地的甜 + 当尼甜酒的草本香 + 柠檬汁的酸爽。"}}, {"id": "bra-scentofman", "cat": "brandy", "price": 9000, "nameKo": "남자의 향기", "nameEn": "Scent of a Man", "abv": "mid", "tags": ["sweet", "fruity"], "tint": "#9c4c64", "ingredients": "Brandy, Cassis, Malibu", "desc": {"ko": "달달한 브랜디에 산딸기, 코코넛맛이 어우러진 칵테일", "en": "Sweet brandy blended with raspberry and coconut.", "es": "Brandy dulce con frambuesa y coco.", "ja": "甘いブランデーにラズベリーとココナッツの味わい。", "zh": "香甜白兰地融入山莓与椰香。"}}, {"id": "bra-bb", "cat": "brandy", "price": 10000, "nameKo": "비 앤 비", "nameEn": "B & B", "abv": "high", "tags": ["strong", "bitter", "sweet"], "tint": "#b07a3a", "ingredients": "Brandy, Benedictine", "desc": {"ko": "브랜디의 화려한 향과 베네딕틴의 허브향이 잘 어우러지며 맛과 향이 풍성해요.", "en": "Brandy's rich aroma and Benedictine's herbal notes marry into a full-flavored pour.", "es": "El aroma del brandy y las hierbas Benedictine se combinan con gran cuerpo.", "ja": "ブランデーの華やかな香りとベネディクティンのハーブ香が調和し、豊かな味わい。", "zh": "白兰地的馥郁与当尼甜酒的草本香交融，风味饱满。"}}, {"id": "bra-stinger", "cat": "brandy", "price": 9000, "nameKo": "스팅거", "nameEn": "Stinger", "abv": "high", "tags": ["strong", "sweet"], "tint": "#8aa884", "ingredients": "Brandy, Mint", "desc": {"ko": "브랜디에 민트향의 조화가 어울리는 칵테일", "en": "Brandy paired with a bright harmony of mint.", "es": "Brandy con la armonía del aroma a menta.", "ja": "ブランデーにミントの香りが調和する一杯。", "zh": "白兰地与薄荷香气相辅相成。"}}, {"id": "bra-ladykiller", "cat": "brandy", "price": 9000, "nameKo": "레이디 킬러", "nameEn": "Lady Killer", "abv": "mid", "tags": ["fruity", "sweet"], "tint": "#c9455a", "ingredients": "Brandy, Cherry Brandy, Peach, Lime Juice, Grenadine Syrup", "desc": {"ko": "체리와 석류의 향과 맛이 강하게 느껴지는 칵테일", "en": "Strong notes of cherry and pomegranate.", "es": "Intensos aromas y sabores de cereza y granada.", "ja": "チェリーとザクロの香りと味わいがしっかり感じられる一杯。", "zh": "樱桃与石榴的香气与味道浓郁鲜明。"}}, {"id": "bra-sidecar", "cat": "brandy", "nameKo": "사이드카", "nameEn": "Sidecar", "price": 9000, "abv": "high", "tags": ["citrus", "strong"], "tint": "#cf9748", "badge": "덕자 1 Pick", "ingredients": "Brandy, Triple Sec, Lemon Juice", "note": "Bartender 덕자의 1 Pick 칵테일", "desc": {"ko": "브랜디향이 나면서도 레몬주스의 상큼함의 조화가 좋아서 깔끔하게 먹을 수 있는 칵테일", "en": "Brandy aroma balanced with tart lemon juice—clean and refreshing.", "es": "Aroma a brandy con la acidez del jugo de limón: limpio y refrescante.", "ja": "ブランデーの香りとレモンの酸味のバランスがよく、すっきり飲める一杯。", "zh": "白兰地香气与柠檬汁的酸爽平衡，喝起来很清爽。"}}, {"id": "bra-scentofwoman", "cat": "brandy", "price": 9000, "nameKo": "여자의 향기", "nameEn": "Scent of a Woman", "abv": "mid", "tags": ["fruity", "sweet"], "tint": "#d98da3", "ingredients": "Brandy, Peach, Rose Syrup", "desc": {"ko": "향긋한 브랜디, 복숭아, 장미향이 어우러지는 칵테일", "en": "Fragrant brandy, peach, and rose in harmony.", "es": "Brandy aromático, melocotón y rosa en armonía.", "ja": "香り高いブランデーに桃、バラの香りが重なる一杯。", "zh": "芳香的白兰地、蜜桃与玫瑰香交融。"}}, {"id": "sho-lemondrop", "cat": "shooter", "nameKo": "레몬 드롭", "nameEn": "Lemon Drop", "price": 13000, "abv": "high", "tags": ["citrus", "strong"], "tint": "#decb4e", "ingredients": "Vodka, Peach, Lime Juice, Sweet & Sour Mix, Coffee, Sugar, 151", "desc": {"ko": "손이 많이가요.. 근데 맛있어…", "en": "A lot of work to make… but so good…", "es": "Lleva mucho trabajo… pero qué rico…", "ja": "手間はかかるけど…美味しい…", "zh": "很费工夫……但真的很好喝……"}}, {"id": "sho-bluesky", "cat": "shooter", "price": 12000, "nameKo": "블루 스카이", "nameEn": "Blue Sky", "abv": "high", "tags": ["strong", "sweet"], "tint": "#5aa8e0", "ingredients": "Vodka, Peach, Blue Curacao, Milk, 151", "desc": {"ko": "이쁘고 화려하고 취하고~", "en": "Pretty, flashy, and tipsy~", "es": "Bonito, vistoso y embriagador~", "ja": "綺麗で華やかで酔っちゃう〜", "zh": "漂亮、华丽、还上头～"}}, {"id": "sho-saltycaramel", "cat": "shooter", "nameKo": "솔티 카라멜 (샷)", "nameEn": "Salty Caramel Shot", "price": 8000, "abv": "mid", "tags": ["sweet"], "tint": "#c78e46", "ingredients": "Butterscotch, Vodka, Salt", "desc": {"ko": "단짠의 유혹", "en": "The lure of sweet-and-salty.", "es": "La tentación de lo dulce y salado.", "ja": "甘じょっぱい誘惑。", "zh": "咸甜的诱惑。"}}, {"id": "sho-tequilaslammer", "cat": "shooter", "price": 8000, "nameKo": "데낄라 슬래머", "nameEn": "Tequila Slammer", "abv": "high", "tags": ["strong", "soda"], "tint": "#cfc36a", "ingredients": "Tequila, Sprite or Tonic", "desc": {"ko": "쾅!! 샷!!", "en": "Bang!! Shot!!", "es": "¡¡Boom!! ¡¡Shot!!", "ja": "ドン!! ショット!!", "zh": "砰！！一口闷！！"}}, {"id": "sho-jagerbomb", "cat": "shooter", "nameKo": "예거밤", "nameEn": "Jägerbomb", "price": 9000, "abv": "mid", "tags": ["strong", "soda"], "tint": "#7a4428", "ingredients": "Jagermeister, Red Bull", "desc": {"ko": "예거밤!!", "en": "Jägerbomb!!", "es": "¡¡Jägerbomb!!", "ja": "イエガーボム!!", "zh": "野格炸弹！！"}}, {"id": "sho-irishcarbomb", "cat": "shooter", "price": 14000, "nameKo": "아이리쉬 카 밤", "nameEn": "Irish Car Bomb", "abv": "high", "tags": ["strong", "sweet"], "tint": "#6b4c3d", "ingredients": "Jameson, Bailey’s, Guinness", "desc": {"ko": "외국판 고진감래", "en": "The Western version of 'bitter first, sweet later'.", "es": "La versión extranjera de «primero amargo, luego dulce».", "ja": "海外版の「苦あれば楽あり」。", "zh": "外国版先苦后甜。"}}, {"id": "sho-b52", "cat": "shooter", "nameKo": "B-52", "nameEn": "B-52", "price": 12000, "abv": "mid", "tags": ["sweet"], "tint": "#b87c44", "ingredients": "Kahlúa, Bailey’s, Grand Marnier, 151 Rum", "desc": {"ko": "불 붙은상태로 원샷!!", "en": "One shot—lit on fire!!", "es": "¡¡De un trago, encendido!!", "ja": "火をつけたまま一気に!!", "zh": "点燃之后一口闷！！"}}, {"id": "sho-agwabomb", "cat": "shooter", "price": 9000, "nameKo": "아그와밤", "nameEn": "Agwa Bomb", "abv": "mid", "tags": ["soda", "sweet", "strong"], "tint": "#8fc25a", "ingredients": "Agwa, Red Bull", "desc": {"ko": "아그와밤!!!", "en": "Agwa Bomb!!!", "es": "¡¡¡Agwa Bomb!!!", "ja": "アグワボム!!!", "zh": "阿瓜炸弹！！！"}}, {"id": "liq-saltycerealmilk", "cat": "liqueur", "price": 9000, "nameKo": "솔티 시리얼 밀크", "nameEn": "Salty Cereal Milk", "abv": "low", "tags": ["sweet", "light"], "tint": "#d8b98a", "ingredients": "", "desc": {"ko": "솔티 카라멜 시리얼 밀크 한 잔처럼 달콤짭짤한 디저트 칵테일", "en": "A sweet-and-salty dessert cocktail, like a glass of salted caramel cereal milk.", "es": "Un cóctel de postre dulce y salado, como un vaso de leche de cereales con caramelo salado.", "ja": "ソルティキャラメルのシリアルミルクみたいな、甘じょっぱいデザートカクテル。", "zh": "像一杯咸焦糖谷物牛奶的咸甜甜点鸡尾酒。"}}, {"id": "liq-titanic", "cat": "liqueur", "nameKo": "타이타닉", "nameEn": "Titanic", "price": 11000, "abv": "low", "tags": ["fruity", "sweet", "light"], "curations": ["visual"], "tint": "#4c9bd1", "badge": "비쥬얼 Top 3", "ingredients": "Midori, Blue Curacao, Vodka, Sweet & Sour Mix, Orange Juice, Pineapple Juice, Grenadine Syrup", "desc": {"ko": "푸른 바다에 번지는 석류빛 그라데이션이 인상적인 비주얼 칵테일", "en": "A striking ocean-blue pour with a grenadine glow spreading through it.", "es": "Un impresionante azul océano con un destello de granada que se extiende.", "ja": "青い海にザクロ色が広がる、見た目も印象的な一杯。", "zh": "湛蓝海面上晕开石榴红霞，颜值出众。"}}, {"id": "liq-queen", "cat": "liqueur", "nameKo": "퀸 오브 베드룸", "nameEn": "Queen of Bedroom", "price": 9000, "abv": "low", "tags": ["sweet", "fruity", "light"], "curations": ["lowTasty"], "tint": "#d97aa3", "badge": "입문자 추천", "ingredients": "Cassis, Peach, Malibu, Sweet & Sour Mix, Cranberry Juice", "note": "입문자 추천", "desc": {"ko": "코코넛과 복숭아 향이 감돌면서 술을 마신다는 느낌이 크게 없는 칵테일", "en": "Coconut and peach aromas swirl—barely feels like drinking alcohol.", "es": "Aromas de coco y melocotón, sin sensación de estar bebiendo alcohol.", "ja": "ココナッツと桃の香りが漂い、お酒を飲んでいる感じがほとんどない一杯。", "zh": "椰香与蜜桃香缭绕，几乎没有在喝酒的感觉。"}}, {"id": "liq-grasshopper", "cat": "liqueur", "price": 9000, "nameKo": "그래스하퍼", "nameEn": "Grasshopper", "abv": "low", "tags": ["sweet", "light"], "tint": "#84c9a3", "ingredients": "Mint Liqueur, Cacao Liqueur, Milk", "desc": {"ko": "민트초코향이 나는 가벼운 칵테일", "en": "A light cocktail with mint-chocolate aroma.", "es": "Un cóctel ligero con aroma a menta y chocolate.", "ja": "ミントチョコの香りがする軽いカクテル。", "zh": "带着薄荷巧克力香气的轻盈鸡尾酒。"}}, {"id": "liq-cassisfrappe", "cat": "liqueur", "price": 9000, "nameKo": "카시스 프라페", "nameEn": "Cassis Frappe", "abv": "low", "tags": ["fruity", "sweet", "light"], "tint": "#c0557f", "ingredients": "Cassis, Peach, Malibu, Orange Juice, Cranberry Juice", "desc": {"ko": "다양한 과일과 코코넛향의 연인에게 사랑받는 칵테일", "en": "A favorite of those who love mixed fruits and coconut.", "es": "Favorito de quienes aman las frutas variadas y el coco.", "ja": "いろいろなフルーツとココナッツの香りが好きな人に愛される一杯。", "zh": "受喜欢丰富水果与椰香的人喜爱。"}}, {"id": "liq-sexandzen", "cat": "liqueur", "price": 9000, "nameKo": "옥보단", "nameEn": "Sex and Zen", "abv": "low", "tags": ["fruity", "sweet", "light"], "tint": "#d66a70", "ingredients": "Peach, Malibu, Sweet & Sour Mix, Orange Juice, Grenadine Syrup", "desc": {"ko": "석류시럽이 더해져 더 달달하고 프루티하게", "en": "Grenadine syrup makes it sweeter and fruitier.", "es": "El sirope de granada lo hace más dulce y afrutado.", "ja": "ザクロシロップが加わり、より甘くフルーティーに。", "zh": "加入石榴糖浆，更甜更果香。"}}, {"id": "liq-peachcrush", "cat": "liqueur", "nameKo": "피치 크러쉬", "nameEn": "Peach Crush", "price": 9000, "abv": "low", "tags": ["fruity", "sweet", "light"], "tint": "#e38171", "ingredients": "Peach, Sweet & Sour Mix, Cranberry Juice", "desc": {"ko": "복숭아맛의 달달한 칵테일", "en": "A sweet peach-flavored cocktail.", "es": "Un cóctel dulce con sabor a melocotón.", "ja": "桃味の甘いカクテル。", "zh": "蜜桃味的甜鸡尾酒。"}}, {"id": "liq-frangelicomilk", "cat": "liqueur", "price": 8000, "nameKo": "프란젤리코 밀크", "nameEn": "Frangelico Milk", "abv": "low", "tags": ["sweet", "light"], "tint": "#c2a27a", "ingredients": "Frangelico, Milk", "desc": {"ko": "헤이즐넛 우유!", "en": "Hazelnut milk!", "es": "¡Leche de avellana!", "ja": "ヘーゼルナッツミルク！", "zh": "榛子牛奶！"}}, {"id": "liq-eastsea", "cat": "liqueur", "nameKo": "동해", "nameEn": "East Sea", "price": 9000, "abv": "mid", "tags": ["citrus", "fruity", "sweet"], "curations": ["lowTasty"], "tint": "#3ca6b5", "badge": "R.I.P PICK", "ingredients": "Blue Curacao, Peach, Malibu, Banana, Lime Juice, Sweet & Sour Mix, Sugar, Sprite", "desc": {"ko": "동해의 투명한 파란색처럼 상콤달콤한 칵테일", "en": "Sweet and tart, like the clear blue of the East Sea.", "es": "Dulce y ácido, como el azul transparente del mar del Este.", "ja": "東海の澄んだ青のように甘酸っぱい一杯。", "zh": "如东海般澄澈湛蓝，酸甜爽口。"}}, {"id": "liq-sexyblue", "cat": "liqueur", "nameKo": "섹시 블루 마일드", "nameEn": "Sexy Blue Mild", "price": 9000, "abv": "low", "tags": ["citrus", "light", "fruity"], "curations": ["haru"], "tint": "#4da3ff", "badge": "Best · 하루 Pick", "ingredients": "Blue Curacao, Pina Mix, Milk, Lime Juice", "desc": {"ko": "(Best) 상큼하면서도 부드러운 열대과일맛 칵테일", "en": "(Best) A refreshing yet smooth tropical-fruit cocktail.", "es": "(Best) Cóctel de fruta tropical refrescante y suave.", "ja": "(Best) 爽やかでまろやかなトロピカルフルーツ味。", "zh": "（Best）清爽又柔顺的热带水果味鸡尾酒。"}}, {"id": "liq-scarlettohara", "cat": "liqueur", "price": 9000, "nameKo": "스칼렛 오하라", "nameEn": "Scarlett O'hara", "abv": "mid", "tags": ["fruity", "citrus"], "tint": "#d15a62", "ingredients": "Southern Comfort, Lime Juice, Cranberry Juice", "desc": {"ko": "서던컴포트의 과일향을 크랜베리주스의 상큼함으로 잡아주는 칵테일", "en": "Cranberry tartness balances the fruity aroma of Southern Comfort.", "es": "La acidez del arándano equilibra el aroma frutal de Southern Comfort.", "ja": "サザンカンフォートのフルーツ香をクランベリーの爽やかさで引き締める一杯。", "zh": "蔓越莓的酸爽收住南方安逸的果香。"}}, {"id": "liq-chocomint", "cat": "liqueur", "nameKo": "초콜릿 민트", "nameEn": "Chocolate Mint", "price": 12000, "abv": "low", "tags": ["sweet"], "tint": "#6ec4a3", "ingredients": "Mint, Cacao, Ice Cream, Milk", "desc": {"ko": "테무산 베라 민초 슬러쉬!", "en": "Temu-style mint-choco slushie!", "es": "¡Granizado de menta y chocolate estilo Temu!", "ja": "テム風ミントチョコスラッシュ！", "zh": "Temu 风薄荷巧克力冰沙！"}}, {"id": "liq-baileysmilk", "cat": "liqueur", "price": 8000, "nameKo": "베일리스 밀크", "nameEn": "Bailey's Milk", "abv": "low", "tags": ["sweet", "light"], "tint": "#b58f70", "ingredients": "Bailey’s, Milk", "desc": {"ko": "밀크초콜릿 우유!", "en": "Milk chocolate milk!", "es": "¡Chocolate con leche!", "ja": "ミルクチョコレートミルク！", "zh": "牛奶巧克力牛奶！"}}, {"id": "liq-midorisour", "cat": "liqueur", "price": 9000, "nameKo": "미도리 사워", "nameEn": "Midori Sour", "abv": "low", "tags": ["fruity", "soda", "light"], "tint": "#7fc66f", "ingredients": "Midori, Sweet & Sour Mix, Sprite", "desc": {"ko": "메론에이드 느낌의 칵테일", "en": "A cocktail that tastes like melon ade.", "es": "Un cóctel con sabor a limonada de melón.", "ja": "メロンエードのようなカクテル。", "zh": "像蜜瓜汽水一样的鸡尾酒。"}}, {"id": "liq-kahlua", "cat": "liqueur", "nameKo": "깔루아 밀크", "nameEn": "Kahlua Milk", "price": 8000, "abv": "low", "tags": ["sweet", "light"], "tint": "#a87e5e", "ingredients": "Kahlúa, Milk", "desc": {"ko": "커피 우유!", "en": "Coffee milk!", "es": "¡Leche con café!", "ja": "コーヒー牛乳！", "zh": "咖啡牛奶！"}}, {"id": "liq-peachflower", "cat": "liqueur", "nameKo": "도화 (피치 플라워)", "nameEn": "Peach Flower", "price": 9000, "abv": "low", "tags": ["fruity", "sweet", "light"], "curations": ["lowTasty"], "tint": "#e38da1", "badge": "R.I.P PICK", "ingredients": "Peach, Triple Sec, Sweet & Sour Mix, Apple Juice, Grenadine Syrup, Sprite", "desc": {"ko": "복숭아와 사과의 상콤달콤한 조화", "en": "A sweet-and-tart harmony of peach and apple.", "es": "Armonía agridulce de melocotón y manzana.", "ja": "桃とりんごの甘酸っぱい調和。", "zh": "蜜桃与苹果的酸甜和谐。"}}, {"id": "liq-junebug", "cat": "liqueur", "price": 9000, "nameKo": "준벅", "nameEn": "June Bug", "abv": "low", "tags": ["fruity", "sweet", "light"], "tint": "#8fd16a", "ingredients": "Midori, Malibu, Banana, Pineapple Juice, Sweet & Sour Mix", "desc": {"ko": "메로나를 녹여놓은 것만 같은 칵테일", "en": "Tastes just like a melted Melona ice pop.", "es": "Parece un Melona (polo de melón) derretido.", "ja": "メロナを溶かしたようなカクテル。", "zh": "就像融化了的蜜瓜冰棍。"}}, {"id": "liq-orgasm", "cat": "liqueur", "nameKo": "오르가즘", "nameEn": "Orgasm", "price": 9000, "abv": "mid", "tags": ["sweet"], "curations": ["visual"], "tint": "#d4bd98", "badge": "비쥬얼 Top 3", "ingredients": "Kahlúa, Bailey’s, Amaretto, Milk", "desc": {"ko": "비쥬얼이 화려한 고급 커피 우유 맛의 칵테일", "en": "A rich coffee-milk cocktail with a showy look.", "es": "Un cóctel de café con leche de lujo y aspecto vistoso.", "ja": "見た目も華やか、上質なコーヒー牛乳味のカクテル。", "zh": "颜值华丽的高级咖啡牛奶味鸡尾酒。"}}, {"id": "liq-redfox", "cat": "liqueur", "price": 9000, "nameKo": "레드 폭스", "nameEn": "Red Fox", "abv": "low", "tags": ["fruity", "sweet", "light"], "tint": "#c9514f", "ingredients": "Peach, Malibu, Grenadine Syrup, Sweet & Sour Mix, Cranberry Juice", "desc": {"ko": "상콤달콤한 프루티한 칵테일", "en": "A sweet-and-tart fruity cocktail.", "es": "Un cóctel afrutado, dulce y ácido.", "ja": "甘酸っぱくフルーティーなカクテル。", "zh": "酸甜果香的鸡尾酒。"}}, {"id": "na-mojito", "cat": "nonalcohol", "nameKo": "논알콜 모히또", "nameEn": "Non-Alcohol Mojito", "price": 12000, "abv": "zero", "tags": ["zero", "citrus", "soda"], "tint": "#75cca0", "ingredients": "Lime, Mint, Sugar, Sprite", "desc": {"ko": "술대신 모히또한잔?", "en": "A mojito instead of a drink?", "es": "¿Un mojito en vez de alcohol?", "ja": "お酒の代わりにモヒートを一杯？", "zh": "不喝酒，来一杯莫吉托？"}}, {"id": "na-aftersunrise", "cat": "nonalcohol", "price": 12000, "nameKo": "애프터 선라이즈", "nameEn": "After Sunrise", "abv": "zero", "tags": ["zero", "fruity", "citrus", "soda"], "tint": "#e0774c", "ingredients": "Grapefruit Syrup, Sweet & Sour Mix, Cranberry Juice, Apple Juice, Grenadine Syrup, Sprite", "desc": {"ko": "새콤달콤한 석류의 풍미와 눈을 사로잡는 비주얼", "en": "Sweet-and-sour pomegranate flavor with an eye-catching look.", "es": "Sabor agridulce a granada con un aspecto que atrapa la mirada.", "ja": "甘酸っぱいザクロの風味と目を引くビジュアル。", "zh": "酸甜石榴风味，视觉抓人眼球。"}}, {"id": "na-sanfrancisco", "cat": "nonalcohol", "nameKo": "샌프란시스코", "nameEn": "San Francisco", "price": 12000, "abv": "zero", "tags": ["zero", "fruity", "sweet"], "tint": "#e07272", "ingredients": "Cherry Syrup, Lime Juice, Sweet & Sour Mix, Sprite", "desc": {"ko": "체리에이드느낌이 나는 상콤달콤한 칵테일", "en": "A sweet-and-tart mocktail that tastes like cherry ade.", "es": "Cóctel sin alcohol agridulce con sabor a limonada de cereza.", "ja": "チェリーエードのような甘酸っぱいノンアルカクテル。", "zh": "像樱桃汽水一样酸甜的无酒精鸡尾酒。"}}, {"id": "na-virginpina", "cat": "nonalcohol", "nameKo": "버진 피나콜라다", "nameEn": "Virgin Piña Colada", "price": 12000, "abv": "zero", "tags": ["zero", "sweet", "fruity"], "tint": "#e3d6b8", "ingredients": "Pina Mix", "desc": {"ko": "열대과일맛 슬러쉬", "en": "A tropical-fruit slushie.", "es": "Granizado de sabor a fruta tropical.", "ja": "トロピカルフルーツ味のスラッシュ。", "zh": "热带水果味冰沙。"}}, {"id": "na-fruitsour", "cat": "nonalcohol", "nameKo": "과일 샤워 (커스텀 에이드)", "nameEn": "Fruit Sour (Custom Ade)", "price": 12000, "abv": "zero", "tags": ["zero", "citrus", "fruity", "soda"], "tint": "#e0a938", "badge": "6종 선택", "customizable": ["lemon", "orange", "apple", "cranberry", "grape", "pineapple"], "ingredients": "Fruit Juice, Sweet & Sour Mix, Sprite", "desc": {"ko": "원하시는 과일로 커스텀 에이드", "en": "A custom ade made with the fruit of your choice.", "es": "Una limonada personalizada con la fruta que elijas.", "ja": "お好みのフルーツで作るカスタムエード。", "zh": "用你喜欢的水果定制的特调果饮。"}}, {"id": "side-canape-tuna", "cat": "side", "nameKo": "참치 카나페 (6p)", "nameEn": "Tuna Canapé (6p)", "price": 10000, "abv": "none", "tags": ["side"], "tint": "#cca66c", "ingredients": "6 pcs Tuna Canapés", "desc": {"ko": "고소하고 담백한 참치 카나페 6조각.", "en": "6 savory tuna canapés.", "es": "6 canapés de atún.", "ja": "ツナカナッペ6個。", "zh": "6枚金枪鱼小点。"}}, {"id": "side-shrimp", "cat": "side", "nameKo": "새우튀김 (6p)", "nameEn": "Fried Shrimp (6p)", "price": 10000, "abv": "none", "tags": ["side"], "tint": "#d49a44", "ingredients": "6 pcs Fried Shrimp", "desc": {"ko": "바삭하게 튀겨낸 통통한 새우튀김 6조각.", "en": "6 golden crispy fried shrimp.", "es": "6 gambas crujientes.", "ja": "サクッと揚げたエビフライ6本。", "zh": "外酥里嫩的6只炸虾。"}}, {"id": "side-canape-pizza", "cat": "side", "nameKo": "피자 카나페 (6p)", "nameEn": "Pizza Canapé (6p)", "price": 10000, "abv": "none", "tags": ["side"], "tint": "#c7524e", "ingredients": "6 pcs Pizza Canapés", "desc": {"ko": "칵테일과 가볍게 곁들이기 좋은 한입 피자 카나페.", "en": "6 bite-sized pizza canapés.", "es": "6 canapés estilo pizza.", "ja": "ピザカナッペ6個。", "zh": "6枚披萨风味一口小点。"}}, {"id": "side-fries", "cat": "side", "nameKo": "감자튀김", "nameEn": "French Fries", "price": 15000, "abv": "none", "tags": ["side"], "tint": "#dbb653", "ingredients": "Golden French Fries", "desc": {"ko": "갓 튀겨 짭조름하고 바삭한 감자튀김.", "en": "Hot, crispy golden french fries.", "es": "Patatas fritas crujientes.", "ja": "揚げたてのフライドポテト。", "zh": "现炸金黄薯条。"}}, {"id": "side-wing", "cat": "side", "nameKo": "버팔로윙 (6p)", "nameEn": "Buffalo Wings (6p)", "price": 10000, "abv": "none", "tags": ["side"], "tint": "#c76638", "ingredients": "6 pcs Buffalo Wings", "desc": {"ko": "생맥주·하이볼과 잘 어울리는 버팔로윙 6조각.", "en": "6 savory buffalo wings.", "es": "6 alitas picantes.", "ja": "バッファローウィング6本。", "zh": "6只水牛城鸡翅。"}}, {"id": "side-squid", "cat": "side", "nameKo": "마른 오징어", "nameEn": "Dried Squid", "price": 15000, "abv": "none", "tags": ["side"], "tint": "#b88d61", "ingredients": "Roasted Dried Squid", "desc": {"ko": "맥주·위스키와 씹을수록 고소한 마른 오징어.", "en": "Savory roasted dried squid.", "es": "Calamar seco asado.", "ja": "定番のするめ。", "zh": "炭烤干鱿鱼。"}}, {"id": "side-dumpling", "cat": "side", "nameKo": "만두튀김", "nameEn": "Fried Dumplings", "price": 15000, "abv": "none", "tags": ["side"], "tint": "#c78e4a", "ingredients": "Crispy Fried Dumplings", "desc": {"ko": "겉바속촉 든든하게 즐기는 만두튀김.", "en": "Crispy golden fried dumplings.", "es": "Empanadillas fritas.", "ja": "カリッと揚げ餃子。", "zh": "香脆炸饺。"}}, {"id": "side-nacho", "cat": "side", "nameKo": "나쵸", "nameEn": "Nachos", "price": 12000, "abv": "none", "tags": ["side"], "tint": "#dba746", "ingredients": "Tortilla Chips & Dip", "desc": {"ko": "바삭하게 계속 손이 가는 웨스턴바 필수 안주 나쵸.", "en": "Crispy western-bar classic nachos.", "es": "Nachos crujientes.", "ja": "定番のナチョス。", "zh": "西部酒吧必点玉米片。"}}];
+
+    // =========================================================================
+    // 4. STATE
+    // =========================================================================
+    const state = {
+      lang: "ko",
+      season: "newyear",
+      mode: "beginner",
+      proMode: false,
+      pushed: false,
+      selectedTile: null,
+      selectedProTitle: null,
+      selectedCuration: "haru", // Default right-pane preview on Fold/Duo split screens
+      selectedAbv: "all",
+      regularCat: "all",
+      searchQuery: "",
+      activeItem: null,
+      selectedCustomOpt: null,
+      logoTaps: 0,
+      logoTapTimer: null
+    };
+
+    const isSplitLayout = () => window.innerWidth >= 740;
+
+    // =========================================================================
+    // 5. 60/120/144/240Hz DT-INTEGRATED SPRING ENGINE
+    // =========================================================================
+    function createSpring(initial, opts = {}) {
+      let value = initial, target = initial, velocity = 0;
+      let stiffness = opts.stiffness || 390, damping = opts.damping || 39;
+      let rafId = null, lastTime = 0;
+      const onUpdate = opts.onUpdate || (() => {});
+      const onRest = opts.onRest || (() => {});
+
+      function step(now) {
+        if (!lastTime) lastTime = now;
+        const dt = Math.min((now - lastTime) / 1000, 0.033);
+        lastTime = now;
+        const accel = -stiffness * (value - target) - damping * velocity;
+        velocity += accel * dt;
+        value += velocity * dt;
+        onUpdate(value);
+        if (Math.abs(target - value) < 0.05 && Math.abs(velocity) < 0.35) {
+          value = target; velocity = 0; onUpdate(value);
+          rafId = null; lastTime = 0; onRest(); return;
+        }
+        rafId = requestAnimationFrame(step);
+      }
+
+      return {
+        setTarget(next, vel, custom) {
+          target = next;
+          if (typeof vel === "number") velocity = vel;
+          if (custom?.stiffness) stiffness = custom.stiffness;
+          if (custom?.damping) damping = custom.damping;
+          if (!rafId) { lastTime = 0; rafId = requestAnimationFrame(step); }
+        },
+        jump(v) {
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = null; lastTime = 0; value = v; target = v; velocity = 0; onUpdate(value);
+        },
+        stop() { if (rafId) cancelAnimationFrame(rafId); rafId = null; lastTime = 0; },
+        getValue: () => value
+      };
+    }
+
+    const tabIndEl = document.getElementById("tab-indicator");
+    const tabSpring = createSpring(0, {
+      stiffness: 440, damping: 40,
+      onUpdate: (pct) => { tabIndEl.style.transform = `translate3d(${pct}%, 0, 0)`; }
+    });
+
+    // =========================================================================
+    // 6. iPHONE PUSH/POP NAVIGATION + EDGE SWIPE BACK
+    // =========================================================================
+    const rootPane = document.getElementById("ios-root-pane");
+    const pushedPane = document.getElementById("ios-pushed-pane");
+    const dimScrim = document.getElementById("ios-dim-scrim");
+    const navViewport = document.getElementById("ios-nav-viewport");
+
+    let launchOrigin = { dx: 0, dy: 0, s: 0.2 };
+
+    const navSpring = createSpring(0, {
+      stiffness: 350, damping: 33,
+      onUpdate: (p) => {
+        if (isSplitLayout()) return;
+        const t = Math.max(0, Math.min(1, p / 100));
+        const inv = 1 - t;
+        const scale = launchOrigin.s + (1 - launchOrigin.s) * t;
+        const tx = launchOrigin.dx * inv;
+        const ty = launchOrigin.dy * inv;
+        const radius = inv * 44;
+        const op = Math.min(1, t * 2.8);
+        pushedPane.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+        pushedPane.style.borderRadius = `${radius.toFixed(1)}px`;
+        pushedPane.style.opacity = op.toFixed(3);
+        const rootScale = 1 - t * 0.055;
+        rootPane.style.transform = `scale(${rootScale.toFixed(4)})`;
+        dimScrim.style.opacity = (t * 0.46).toFixed(3);
+      },
+      onRest: () => {
+        if (isSplitLayout()) return;
+        if (state.pushed) {
+          pushedPane.style.transform = "translate3d(0, 0, 0) scale(1)";
+          pushedPane.style.borderRadius = "0px";
+          pushedPane.style.opacity = "1";
+        } else {
+          pushedPane.classList.remove("is-active");
+          rootPane.classList.remove("is-behind");
+          pushedPane.style.transform = "translate3d(0, 0, 0) scale(0.2)";
+          pushedPane.style.opacity = "0";
+          rootPane.style.transform = "scale(1)";
+          dimScrim.style.opacity = "0";
+        }
+      }
+    });
+
+    let splitSwapTimer = null;
+    function pushBeginnerList(originEl) {
+      if (!isSplitLayout() && originEl) {
+        const iconRect = originEl.getBoundingClientRect();
+        const vpRect = navViewport.getBoundingClientRect();
+        const cx = vpRect.width / 2;
+        const cy = Math.min(vpRect.height || window.innerHeight * 0.65, window.innerHeight * 0.65) / 2;
+        const ox = (iconRect.left + iconRect.width / 2) - vpRect.left;
+        const oy = (iconRect.top + iconRect.height / 2) - vpRect.top;
+        launchOrigin = {
+          dx: ox - cx,
+          dy: oy - cy,
+          s: Math.max(0.16, Math.min(0.45, iconRect.width / Math.max(vpRect.width, 320)))
+        };
+      }
+      renderMatrix();
+      if (isSplitLayout()) {
+        const listEl = document.getElementById("beginner-cards");
+        clearTimeout(splitSwapTimer);
+        listEl.classList.add("is-swapping");
+        splitSwapTimer = setTimeout(() => {
+          renderBeginnerPushedView();
+          requestAnimationFrame(() => listEl.classList.remove("is-swapping"));
+        }, 115);
+        return;
+      }
+      renderBeginnerPushedView();
+      state.pushed = true;
+      pushedPane.classList.add("is-active");
+      rootPane.classList.add("is-behind");
+      navSpring.jump(0);
+      navSpring.setTarget(100, 0, { stiffness: 350, damping: 33 });
+    }
+
+    function popBeginnerList(vel = 0) {
+      state.pushed = false;
+      state.selectedAbv = "all";
+      if (isSplitLayout()) return;
+      navSpring.setTarget(0, vel, { stiffness: 380, damping: 35 });
+    }
+
+    // Left-edge swipe-back on mobile
+    let isSwipingBack = false, swipeStartX = 0, swipeStartY = 0, swipeLocked = false, swipeHist = [];
+    pushedPane.addEventListener("pointerdown", (e) => {
+      if (!state.pushed || isSplitLayout()) return;
+      const rect = pushedPane.getBoundingClientRect();
+      if (e.clientX - rect.left > 44) return;
+      isSwipingBack = true; swipeLocked = false;
+      swipeStartX = e.clientX; swipeStartY = e.clientY;
+      swipeHist = [{ x: e.clientX, t: performance.now() }];
+      navSpring.stop();
+    });
+    pushedPane.addEventListener("pointermove", (e) => {
+      if (!isSwipingBack) return;
+      const dx = e.clientX - swipeStartX, dy = e.clientY - swipeStartY;
+      if (!swipeLocked) {
+        if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) {
+          isSwipingBack = false; navSpring.setTarget(100); return;
+        }
+        if (dx > 8) { swipeLocked = true; pushedPane.setPointerCapture(e.pointerId); } else return;
+      }
+      const w = navViewport.offsetWidth || 360;
+      navSpring.jump(Math.max(0, Math.min(100, 100 - (dx / w) * 100)));
+      swipeHist.push({ x: e.clientX, t: performance.now() });
+      if (swipeHist.length > 6) swipeHist.shift();
+    });
+    function endSwipeBack() {
+      if (!isSwipingBack) return;
+      isSwipingBack = false;
+      if (!swipeLocked) return;
+      const w = navViewport.offsetWidth || 360;
+      let vx = 0;
+      if (swipeHist.length >= 2) {
+        const a = swipeHist[0], b = swipeHist[swipeHist.length - 1], dt = (b.t - a.t) / 1000;
+        if (dt > 0.001) vx = (b.x - a.x) / dt;
+      }
+      const velProg = -(vx / w) * 100;
+      const projected = navSpring.getValue() + (velProg / 1000) * (0.996 / (1 - 0.996));
+      if (projected < 55 || vx > 460) popBeginnerList(velProg);
+      else navSpring.setTarget(100, velProg);
+    }
+    pushedPane.addEventListener("pointerup", endSwipeBack);
+    pushedPane.addEventListener("pointercancel", endSwipeBack);
+
+    // =========================================================================
+    // 7. APPLE DRAG-TO-DISMISS BOTTOM SHEET
+    // =========================================================================
+    const sheetEl = document.getElementById("detail-sheet");
+    const sheetBackdrop = document.getElementById("sheet-backdrop");
+    const sheetHandle = document.getElementById("sheet-drag-handle");
+    let sheetOpen = false, isDraggingSheet = false, dragStartY = 0, dragStartSheetY = 0, pointerHist = [];
+
+    const sheetSpring = createSpring(window.innerHeight, {
+      stiffness: 380, damping: 36,
+      onUpdate: (y) => { sheetEl.style.transform = `translate3d(0, ${y}px, 0)`; }
+    });
+    function rubberband(o, d = 240, c = 0.42) { return (o * d * c) / (d + c * Math.abs(o)); }
+
+    function openDetailSheet(item) {
+      state.activeItem = item;
+      state.selectedCustomOpt = item.customizable ? item.customizable[0] : null;
+      renderDetailSheet();
+      sheetOpen = true;
+      sheetEl.setAttribute("aria-hidden", "false");
+      sheetBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+      const h = sheetEl.offsetHeight || 520;
+      if (sheetSpring.getValue() > h) sheetSpring.jump(h + 24);
+      sheetSpring.setTarget(0, 0, { stiffness: 380, damping: 36 });
+    }
+    function closeDetailSheet(vel = 0) {
+      sheetOpen = false;
+      sheetEl.setAttribute("aria-hidden", "true");
+      sheetBackdrop.classList.remove("open");
+      document.body.style.overflow = "";
+      sheetSpring.setTarget((sheetEl.offsetHeight || 560) + 40, Math.max(vel, 0), { stiffness: 420, damping: 40 });
+    }
+    sheetHandle.addEventListener("pointerdown", (e) => {
+      if (!sheetOpen) return;
+      isDraggingSheet = true; sheetSpring.stop();
+      sheetHandle.setPointerCapture(e.pointerId);
+      dragStartY = e.clientY; dragStartSheetY = sheetSpring.getValue();
+      pointerHist = [{ y: e.clientY, t: performance.now() }];
+    });
+    sheetHandle.addEventListener("pointermove", (e) => {
+      if (!isDraggingSheet) return;
+      let nextY = dragStartSheetY + (e.clientY - dragStartY);
+      if (nextY < 0) nextY = rubberband(nextY);
+      sheetSpring.jump(nextY);
+      pointerHist.push({ y: e.clientY, t: performance.now() });
+      if (pointerHist.length > 6) pointerHist.shift();
+    });
+    function endSheetDrag() {
+      if (!isDraggingSheet) return;
+      isDraggingSheet = false;
+      let vel = 0;
+      if (pointerHist.length >= 2) {
+        const a = pointerHist[0], b = pointerHist[pointerHist.length - 1], dt = (b.t - a.t) / 1000;
+        if (dt > 0.001) vel = (b.y - a.y) / dt;
+      }
+      const proj = sheetSpring.getValue() + (vel / 1000) * (0.996 / (1 - 0.996));
+      if (proj > Math.min(sheetEl.offsetHeight * 0.32, 160) || vel > 620) closeDetailSheet(vel);
+      else sheetSpring.setTarget(0, vel, { stiffness: 380, damping: 34 });
+    }
+    sheetHandle.addEventListener("pointerup", endSheetDrag);
+    sheetHandle.addEventListener("pointercancel", endSheetDrag);
+    sheetBackdrop.addEventListener("click", () => closeDetailSheet(0));
+
+    // =========================================================================
+    // 8. GOLD BOKEH · SPARKLE · FIREWORKS (2027 NEW YEAR, RESTRAINED)
+    // =========================================================================
+    const heroCanvas = document.getElementById("hero-canvas");
+    const heroCtx = heroCanvas.getContext("2d");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let heroW = 0, heroH = 0, heroDpr = 1;
+    let bokehList = [], sparkList = [], burstList = [], lastT = 0, sparkRaf = null, nextBurstAt = 0;
+
+    function initSparkles() {
+      const rect = heroCanvas.parentElement.getBoundingClientRect();
+      heroW = Math.max(1, Math.round(rect.width));
+      heroH = Math.max(1, Math.round(rect.height));
+      heroDpr = Math.min(window.devicePixelRatio || 1, 2);
+      heroCanvas.width = heroW * heroDpr;
+      heroCanvas.height = heroH * heroDpr;
+      heroCtx.setTransform(heroDpr, 0, 0, heroDpr, 0, 0);
+      const small = heroW < 520;
+      const nBokeh = small ? 9 : 15;
+      const nSpark = small ? 14 : 26;
+      bokehList = Array.from({ length: nBokeh }, () => ({
+        x: Math.random() * heroW, y: Math.random() * heroH,
+        r: 10 + Math.random() * (small ? 22 : 34),
+        vy: -(3 + Math.random() * 7), vx: (Math.random() - 0.5) * 4,
+        a: 0.05 + Math.random() * 0.12, ph: Math.random() * Math.PI * 2
+      }));
+      sparkList = Array.from({ length: nSpark }, () => ({
+        x: Math.random() * heroW, y: Math.random() * heroH,
+        r: 1.2 + Math.random() * 2.0,
+        a: 0.25 + Math.random() * 0.5, ph: Math.random() * Math.PI * 2,
+        tw: 0.6 + Math.random() * 1.7
+      }));
+      burstList = [];
+      nextBurstAt = performance.now() + 1500 + Math.random() * 1500;
+    }
+
+    function spawnBurst(now) {
+      const cx = heroW * (0.14 + Math.random() * 0.72);
+      const cy = heroH * (0.16 + Math.random() * 0.34);
+      const n = heroW < 520 ? 14 : 22;
+      const ivory = Math.random() < 0.25;
+      for (let i = 0; i < n; i++) {
+        const ang = (Math.PI * 2 * i) / n + Math.random() * 0.5;
+        const sp = 26 + Math.random() * 56;
+        burstList.push({
+          x: cx, y: cy, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp,
+          life: 0, max: 0.9 + Math.random() * 0.7, r: 1.1 + Math.random() * 1.6,
+          col: ivory ? "255, 244, 214" : "243, 217, 153"
+        });
+      }
+      nextBurstAt = now + 3200 + Math.random() * 2600;
+    }
+
+    function tickSparkles(now) {
+      if (reduceMotion.matches || document.hidden) {
+        sparkRaf = null; lastT = 0; heroCtx.clearRect(0, 0, heroW, heroH); return;
+      }
+      if (!lastT) lastT = now;
+      const dt = Math.min((now - lastT) / 1000, 0.05);
+      lastT = now;
+      heroCtx.clearRect(0, 0, heroW, heroH);
+
+      for (const b of bokehList) {
+        b.y += b.vy * dt;
+        b.x += (b.vx + Math.sin(now * 0.0004 + b.ph) * 3) * dt;
+        if (b.y < -b.r * 1.6) { b.y = heroH + b.r; b.x = Math.random() * heroW; }
+        if (b.x < -b.r) b.x = heroW + b.r;
+        if (b.x > heroW + b.r) b.x = -b.r;
+        const pulse = 0.75 + 0.25 * Math.sin(now * 0.0009 + b.ph);
+        const g = heroCtx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+        g.addColorStop(0, "rgba(243, 217, 153, " + (b.a * pulse).toFixed(3) + ")");
+        g.addColorStop(0.55, "rgba(212, 175, 55, " + (b.a * 0.42 * pulse).toFixed(3) + ")");
+        g.addColorStop(1, "rgba(212, 175, 55, 0)");
+        heroCtx.fillStyle = g;
+        heroCtx.beginPath();
+        heroCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        heroCtx.fill();
+      }
+
+      for (const s of sparkList) {
+        const k = 0.45 + 0.55 * Math.abs(Math.sin(now * 0.0011 * s.tw + s.ph));
+        const a = s.a * k;
+        const r = s.r * (0.8 + 0.5 * k);
+        heroCtx.strokeStyle = "rgba(243, 217, 153, " + a.toFixed(3) + ")";
+        heroCtx.lineWidth = 0.9;
+        heroCtx.beginPath();
+        heroCtx.moveTo(s.x - r * 2.4, s.y); heroCtx.lineTo(s.x + r * 2.4, s.y);
+        heroCtx.moveTo(s.x, s.y - r * 2.4); heroCtx.lineTo(s.x, s.y + r * 2.4);
+        heroCtx.stroke();
+        heroCtx.fillStyle = "rgba(255, 243, 205, " + (a * 0.95).toFixed(3) + ")";
+        heroCtx.beginPath(); heroCtx.arc(s.x, s.y, r * 0.72, 0, Math.PI * 2); heroCtx.fill();
+      }
+
+      if (now >= nextBurstAt) spawnBurst(now);
+      for (let i = burstList.length - 1; i >= 0; i--) {
+        const p = burstList[i];
+        p.life += dt;
+        if (p.life >= p.max) { burstList.splice(i, 1); continue; }
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        p.vx *= 0.985; p.vy = p.vy * 0.985 + 14 * dt;
+        const t = p.life / p.max;
+        const a = Math.pow(1 - t, 1.6);
+        heroCtx.fillStyle = "rgba(" + p.col + ", " + (a * 0.85).toFixed(3) + ")";
+        heroCtx.beginPath(); heroCtx.arc(p.x, p.y, p.r * (1 - t * 0.5), 0, Math.PI * 2); heroCtx.fill();
+      }
+      sparkRaf = requestAnimationFrame(tickSparkles);
+    }
+
+    function syncSparkles() {
+      if (reduceMotion.matches || sparkRaf) return;
+      initSparkles();
+      lastT = 0;
+      sparkRaf = requestAnimationFrame(tickSparkles);
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && !sparkRaf && !reduceMotion.matches) { lastT = 0; sparkRaf = requestAnimationFrame(tickSparkles); }
+    });
+    if (reduceMotion.addEventListener) {
+      reduceMotion.addEventListener("change", () => {
+        if (reduceMotion.matches) {
+          if (sparkRaf) cancelAnimationFrame(sparkRaf);
+          sparkRaf = null; heroCtx.clearRect(0, 0, heroW, heroH);
+        } else { syncSparkles(); }
+      });
+    }
+    window.addEventListener("resize", () => {
+      initSparkles();
+      if (isSplitLayout()) renderBeginnerPushedView();
+    });
+
+    // 2027.01.01 00:00 KST countdown line under the hero pill
+    const NEW_YEAR_TARGET = Date.UTC(2026, 11, 31, 15, 0, 0);
+    function countdownText() {
+      const diff = NEW_YEAR_TARGET - Date.now();
+      const t = I18N[state.lang];
+      if (diff <= 0) return "2027.01.01 · " + t.countdownLive;
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      if (days > 0) return "2027.01.01 00:00 KST · " + t.countdownD + "-" + days;
+      return "2027.01.01 00:00 KST · " + String(hours).padStart(2, "0") + ":" + String(mins).padStart(2, "0");
+    }
+    function updateCountdown() {
+      const el = document.getElementById("hero-count");
+      if (el) el.textContent = countdownText();
+    }
+    setInterval(updateCountdown, 30000);
+
+    // =========================================================================
+    // 9. RENDERERS
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function formatPrice(p) {
+      return (p === null || p === undefined) ? I18N[state.lang].priceAsk : "₩" + p.toLocaleString("ko-KR");
+    }
+    function abvLabel(abv) {
+      const t = I18N[state.lang].abv;
+      return t[abv] || "";
+    }
+    function smoothViewSwap(fn) {
+      const main = document.getElementById("main-view");
+      main.classList.add("is-switching");
+      setTimeout(() => { fn(); requestAnimationFrame(() => main.classList.remove("is-switching")); }, 85);
+    }
+
+    function renderChrome() {
+      const t = I18N[state.lang];
+      const s = t.seasons[state.season];
+      document.documentElement.setAttribute("lang", t.htmlLang);
+      document.documentElement.setAttribute("data-season", state.season);
+
+      document.getElementById("lang-current-code").textContent = t.code;
+
+      document.getElementById("hero-title").textContent = s.title;
+      document.getElementById("hero-pill-left").textContent = s.left;
+      document.getElementById("hero-pill-right").textContent = s.right;
+      document.getElementById("hero-sub").textContent = t.heroSub;
+      document.getElementById("greeting-open-btn").setAttribute("aria-label", t.greetingBtn);
+      document.getElementById("greeting-open-btn").title = t.greetingBtn;
+
+      document.getElementById("tab-beginner-label").textContent = t.tabBeginner;
+      document.getElementById("tab-regular-label").textContent = t.tabRegular;
+      document.getElementById("tab-beginner").style.color = state.mode === "beginner" ? "var(--ink-1)" : "var(--ink-3)";
+      document.getElementById("tab-regular").style.color = state.mode === "regular" ? "var(--ink-1)" : "var(--ink-3)";
+
+      document.getElementById("matrix-caption").textContent = t.matrixCaption;
+      document.getElementById("easter-egg-label").textContent = state.proMode ? t.easterBtnOn : t.easterBtn;
+      document.getElementById("easter-egg-btn").style.color = state.proMode ? "var(--gold)" : "var(--ink-3)";
+      document.getElementById("pro-beer-text").textContent = t.proBeerText;
+      document.getElementById("curation-section-title").textContent = t.curationTitle;
+      document.getElementById("ios-back-label").textContent = t.backLabel;
+
+      document.getElementById("regular-search").placeholder = t.searchPlaceholder;
+      document.getElementById("regular-notice").textContent = t.regularNotice;
+
+      document.getElementById("footer-call-main").textContent = t.footerMain;
+      document.getElementById("footer-call-sub").textContent = t.footerSub;
+      document.getElementById("footer-quick-wave").textContent = t.footerWaveBtn;
+
+      document.getElementById("greeting-close-text").textContent = t.close;
+      document.getElementById("greeting-kicker").textContent = t.greetingKicker;
+      document.getElementById("greeting-title").textContent = s.title;
+      document.getElementById("greeting-body").textContent = t.greetingBody;
+      document.getElementById("greeting-sign").textContent = t.greetingSign;
+      document.getElementById("boss-card-badge").textContent = t.bossBadge;
+      document.getElementById("boss-card-call").textContent = t.bossCall;
+      document.getElementById("boss-card-option-label").textContent = t.bossOptLabel;
+      document.getElementById("boss-card-note").textContent = t.bossNote;
+      document.getElementById("boss-card-close-label").textContent = t.bossClose;
+
+      updateCountdown();
+      syncSparkles();
+    }
+
+    function renderMatrix() {
+      const grid = document.getElementById("matrix-grid");
+      document.getElementById("pro-beer-shortcut").classList.toggle("hidden", !state.proMode);
+
+      if (!state.proMode) {
+        grid.innerHTML = BEGINNER_TILES.map((tile) => {
+          const sel = isSplitLayout() && state.selectedTile === tile.id && !state.selectedCuration;
+          return `
+            <button data-tile="${tile.id}" class="app-icon-item ${sel ? "is-selected" : ""}">
+              <span class="app-squircle">
+                <i data-lucide="${tile.icon}" class="w-6 h-6 ${sel ? "text-[var(--gold)]" : "text-[var(--ink-1)]"}" stroke-width="1.65"></i>
+              </span>
+              <div class="mt-2 px-0.5">
+                <div class="font-display text-[12px] font-medium text-[var(--ink-1)] leading-tight">${tile.label[state.lang]}</div>
+                <div class="text-[10px] text-[var(--ink-3)] mt-0.5 leading-tight">${tile.sub[state.lang]}</div>
+              </div>
+            </button>
+          `;
+        }).join("");
+      } else {
+        grid.innerHTML = PRO_TILES.map((tile) => {
+          const sel = isSplitLayout() && state.selectedProTitle === tile.title;
+          return `
+            <button data-tile="${tile.id}" data-pro-title="${tile.title}" class="app-icon-item ${sel ? "is-selected" : ""}">
+              <span class="app-squircle">
+                <span class="font-display text-[10px] font-bold tracking-[0.08em] text-[var(--gold)] leading-tight break-words">${tile.title}</span>
+              </span>
+              <div class="mt-2 px-0.5">
+                <div class="text-[10px] text-[var(--ink-3)] leading-snug line-clamp-2">${tile.examples}</div>
+              </div>
+            </button>
+          `;
+        }).join("");
+      }
+
+      lucide.createIcons();
+      grid.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const originEl = btn.querySelector(".app-squircle") || btn;
+          state.selectedTile = btn.dataset.tile;
+          state.selectedProTitle = btn.dataset.proTitle || null;
+          state.selectedCuration = null;
+          state.selectedAbv = "all";
+          renderCurationList();
+          pushBeginnerList(originEl);
+        });
+      });
+    }
+
+    function renderCurationList() {
+      const t = I18N[state.lang].curations;
+      const listEl = document.getElementById("curation-list");
+      listEl.innerHTML = Object.entries(t).map(([key, item]) => `
+        <button data-cur="${key}" class="drink-row pressable items-center ${isSplitLayout() && state.selectedCuration === key ? 'bg-[var(--bg-wood)] border-l-2 border-l-[var(--gold)]' : ''}">
+          <div class="min-w-0">
+            <div class="font-display text-[13px] font-medium text-[var(--ink-1)]">${item.title}</div>
+            <div class="text-[11.5px] text-[var(--ink-3)] mt-0.5 truncate">${item.sub}</div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[var(--ink-3)] shrink-0"></i>
+        </button>
+      `).join("");
+      lucide.createIcons();
+      listEl.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedCuration = btn.dataset.cur;
+          state.selectedTile = null;
+          state.selectedProTitle = null;
+          state.selectedAbv = "all";
+          renderCurationList();
+          pushBeginnerList(btn);
+        });
+      });
+    }
+
+    function buildDrinkRowHTML(item) {
+      const isKo = state.lang === "ko";
+      const primary = isKo ? item.nameKo : item.nameEn;
+      const secondary = isKo ? item.nameEn : item.nameKo;
+      const desc = item.desc[state.lang] || item.desc.ko;
+      const abv = abvLabel(item.abv);
+
+      return `
+        <button data-item-id="${item.id}" class="drink-row pressable">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full shrink-0" style="background:${item.tint}"></span>
+              <span class="font-display text-[14.5px] font-medium text-[var(--ink-1)] truncate">${primary}</span>
+              ${item.bartender ? `<span class="text-[10.5px] text-[var(--gold)] font-medium shrink-0">${item.bartender}</span>` : ""}
+            </div>
+            <div class="text-[11px] text-[var(--ink-3)] mt-0.5 pl-4 truncate">${secondary}</div>
+            <p class="text-xs text-[var(--ink-2)] mt-1.5 pl-4 leading-relaxed line-clamp-2">${desc}</p>
+            <div class="flex items-center gap-2.5 mt-2 pl-4 text-[11px] text-[var(--ink-3)]">
+              ${abv ? `<span>${abv}</span>` : ""}
+              ${item.badge ? `<span class="text-[var(--season-ink)]">${tBadge(item.badge)}</span>` : ""}
+            </div>
+          </div>
+          <div class="shrink-0 text-right flex flex-col items-end justify-between self-stretch">
+            <span class="text-[13px] font-medium text-[var(--ink-1)] tabular-nums">${formatPrice(item.price)}</span>
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-[var(--ink-3)] mt-4"></i>
+          </div>
+        </button>
+      `;
+    }
+
+    function attachRowClicks(container) {
+      container.querySelectorAll("[data-item-id]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const item = MENU.find((m) => m.id === el.dataset.itemId);
+          if (item) openDetailSheet(item);
+        });
+      });
+    }
+
+    function renderBeginnerPushedView() {
+      const t = I18N[state.lang];
+      let list = MENU.filter((m) => m.cat !== "side");
+      let title = "";
+
+      if (state.selectedCuration) {
+        list = list.filter((m) => m.curations && m.curations.includes(state.selectedCuration));
+        title = t.curations[state.selectedCuration].title;
+      } else if (state.selectedTile) {
+        list = list.filter((m) => m.tags && m.tags.includes(state.selectedTile));
+        title = state.selectedProTitle || (BEGINNER_TILES.find((x) => x.id === state.selectedTile)?.label[state.lang] || "");
+      }
+
+      if (state.selectedAbv !== "all") list = list.filter((m) => m.abv === state.selectedAbv);
+
+      document.getElementById("pushed-title").textContent = title;
+      document.getElementById("pushed-count").textContent = list.length;
+
+      const abvEl = document.getElementById("abv-pills");
+      abvEl.innerHTML = ["all", "low", "mid", "high", "zero"].map((k) => {
+        const active = state.selectedAbv === k;
+        return `<button data-abv="${k}" class="pressable shrink-0 px-2.5 py-1 rounded-[3px] text-xs font-medium border ${
+          active
+            ? "border-[var(--gold-line)] bg-[var(--gold-dim)] text-[var(--gold)]"
+            : "border-[var(--line)] text-[var(--ink-2)]"
+        }">${t.abv[k]}</button>`;
+      }).join("");
+      abvEl.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedAbv = btn.dataset.abv;
+          const listEl = document.getElementById("beginner-cards");
+          listEl.classList.add("is-swapping");
+          setTimeout(() => {
+            renderBeginnerPushedView();
+            requestAnimationFrame(() => listEl.classList.remove("is-swapping"));
+          }, 95);
+        });
+      });
+
+      const box = document.getElementById("beginner-cards");
+      if (list.length === 0) {
+        box.innerHTML = `<div class="p-8 text-center text-xs text-[var(--ink-3)]">${t.emptyList}</div>`;
+      } else {
+        box.innerHTML = list.map((item) => buildDrinkRowHTML(item)).join("");
+        attachRowClicks(box);
+      }
+      lucide.createIcons();
+    }
+
+    function renderRegularCategories() {
+      const el = document.getElementById("regular-cats");
+      el.innerHTML = CATEGORIES.map((c) => {
+        const active = state.regularCat === c.id;
+        return `<button data-cat="${c.id}" class="pressable shrink-0 px-2.5 py-1 rounded-[3px] text-xs font-medium border ${
+          active
+            ? "border-[var(--gold-line)] bg-[var(--gold-dim)] text-[var(--gold)]"
+            : "border-[var(--line)] text-[var(--ink-2)]"
+        }">${c.label[state.lang]}</button>`;
+      }).join("");
+      el.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => { state.regularCat = btn.dataset.cat; renderRegularCategories(); renderRegularResults(); });
+      });
+    }
+
+    function renderRegularResults() {
+      const q = state.searchQuery.trim().toLowerCase();
+      let list = MENU.slice();
+      if (state.regularCat !== "all") list = list.filter((m) => m.cat === state.regularCat);
+      if (q) {
+        list = list.filter((m) =>
+          m.nameKo.toLowerCase().includes(q) || m.nameEn.toLowerCase().includes(q) ||
+          (m.ingredients && m.ingredients.toLowerCase().includes(q)) ||
+          (m.bartender && m.bartender.toLowerCase().includes(q))
+        );
+      }
+      const box = document.getElementById("regular-cards");
+      if (list.length === 0) {
+        box.innerHTML = `<div class="p-8 text-center text-xs text-[var(--ink-3)]">${I18N[state.lang].emptyList}</div>`;
+      } else {
+        box.innerHTML = list.map((item) => buildDrinkRowHTML(item)).join("");
+        attachRowClicks(box);
+      }
+      lucide.createIcons();
+    }
+
+    function renderDetailSheet() {
+      const item = state.activeItem;
+      if (!item) return;
+      const t = I18N[state.lang];
+      const isKo = state.lang === "ko";
+      const primary = isKo ? item.nameKo : item.nameEn;
+      const secondary = isKo ? item.nameEn : item.nameKo;
+      const desc = item.desc[state.lang] || item.desc.ko;
+      const abv = abvLabel(item.abv);
+
+      const customHTML = item.customizable ? `
+        <div class="mt-4 pt-4 border-t border-[var(--line)]">
+          <div class="text-xs font-medium text-[var(--season-ink)] mb-2">${t.customFruitLabel}</div>
+          <div class="flex flex-wrap gap-2">
+            ${item.customizable.map((opt) => {
+              const active = state.selectedCustomOpt === opt;
+              return `<button data-custom-opt="${opt}" class="custom-opt-btn pressable px-2.5 py-1.5 rounded-[3px] text-xs border ${
+                active ? "border-[var(--gold-line)] bg-[var(--gold-dim)] text-[var(--gold)]" : "border-[var(--line)] text-[var(--ink-2)]"
+              }">${tFruit(opt)}</button>`;
+            }).join("")}
+          </div>
+        </div>
+      ` : "";
+
+      const noteHTML = item.note ? `
+        <div class="mt-4 p-3.5 bg-[var(--bg-canvas)] border border-[var(--line)]">
+          <div class="text-[11px] font-medium text-[var(--gold)] mb-1">${t.bartenderNoteLabel}</div>
+          <p class="text-xs text-[var(--ink-1)] m-0 leading-relaxed">${tNote(item.note)}</p>
+        </div>
+      ` : "";
+
+      document.getElementById("sheet-content").innerHTML = `
+        <div class="flex items-start justify-between gap-3 pt-1">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full" style="background:${item.tint}"></span>
+              <h3 class="font-display text-lg font-bold text-[var(--ink-1)]">${primary}</h3>
+            </div>
+            <p class="text-xs text-[var(--ink-3)] mt-0.5 pl-4">${secondary}</p>
+          </div>
+          <span class="text-base font-bold text-[var(--ink-1)] tabular-nums shrink-0">${formatPrice(item.price)}</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 mt-3 pl-4 text-[11px] text-[var(--ink-2)]">
+          <div class="flex items-center flex-wrap gap-1.5 min-w-0">
+            ${abv ? `<span class="px-2 py-0.5 border border-[var(--line)]">${abv}</span>` : ""}
+            ${item.badge ? `<span class="px-2 py-0.5 bg-[var(--season-dim)] text-[var(--season-ink)]">${tBadge(item.badge)}</span>` : ""}
+            ${item.bartender ? `<span class="px-2 py-0.5 bg-[var(--gold-dim)] text-[var(--gold)]">${item.bartender}</span>` : ""}
+          </div>
+          ${NOTION_PHOTOS[item.id] ? `
+            <button id="open-menu-photo-btn" type="button" class="pressable shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[3px] border border-[var(--gold-line)] bg-[var(--gold-dim)] text-[var(--ink-1)] text-[11px] font-medium">
+              <i data-lucide="image" class="w-3.5 h-3.5 text-[var(--gold)]"></i>
+              <span>${t.photoView}</span>
+            </button>
+          ` : `
+            <button id="open-menu-photo-btn" type="button" disabled aria-disabled="true" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[3px] border border-[var(--line)] bg-transparent text-[var(--ink-3)] opacity-40 cursor-not-allowed text-[11px]">
+              <i data-lucide="image-off" class="w-3.5 h-3.5"></i>
+              <span>${t.photoNone}</span>
+            </button>
+          `}
+        </div>
+
+        <p class="mt-4 text-sm text-[var(--ink-2)] leading-relaxed">${desc}</p>
+
+        ${item.ingredients ? `
+        <div class="mt-4 pt-3 border-t border-[var(--line)] flex items-baseline justify-between gap-4">
+          <span class="text-xs text-[var(--ink-3)] shrink-0">${t.ingredientsLabel}</span>
+          <span class="text-xs text-[var(--ink-1)] text-right">${item.ingredients}</span>
+        </div>` : ""}
+
+        ${noteHTML}
+        ${customHTML}
+
+        <div class="mt-5 pt-4 border-t border-[var(--line)]">
+          <p class="text-xs text-[var(--ink-2)] mb-3">${t.sheetNoKiosk}</p>
+          <button id="open-boss-card-btn" class="pressable w-full py-3.5 px-4 border border-dashed border-[var(--gold-line)] bg-[var(--gold-dim)] text-[var(--ink-1)] flex flex-col items-center justify-center gap-0.5">
+            <span class="font-display text-xs font-bold tracking-[0.04em] flex items-center gap-2">
+              <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-[var(--gold)]"></i>
+              <span>${t.showBossBtn}</span>
+            </span>
+            <span class="text-[11px] text-[var(--ink-2)]">${t.showBossSub}</span>
+          </button>
+        </div>
+      `;
+
+      lucide.createIcons();
+      document.querySelectorAll(".custom-opt-btn").forEach((b) => {
+        b.addEventListener("click", () => { state.selectedCustomOpt = b.dataset.customOpt; renderDetailSheet(); });
+      });
+      const photoBtn = document.getElementById("open-menu-photo-btn");
+      if (photoBtn && !photoBtn.disabled && NOTION_PHOTOS[item.id]) {
+        photoBtn.addEventListener("click", () => openMenuPhotoModal(item));
+      }
+      document.getElementById("open-boss-card-btn").addEventListener("click", () => {
+        document.getElementById("boss-card-ko").textContent = item.nameKo;
+        document.getElementById("boss-card-en").textContent = item.nameEn;
+        const optWrap = document.getElementById("boss-card-option-wrap");
+        if (state.selectedCustomOpt) {
+          optWrap.classList.remove("hidden");
+          document.getElementById("boss-card-option-val").textContent = tFruitBoss(state.selectedCustomOpt);
+        } else optWrap.classList.add("hidden");
+        document.getElementById("boss-card-overlay").classList.add("open");
+      });
+    }
+
+    // =========================================================================
+    // 10. EVENTS
+    // =========================================================================
+    function setMode(next) {
+      if (state.mode === next) return;
+      state.mode = next;
+      tabSpring.setTarget(next === "beginner" ? 0 : 100);
+      renderChrome();
+      smoothViewSwap(() => {
+        document.getElementById("beginner-view").classList.toggle("hidden", next !== "beginner");
+        document.getElementById("regular-view").classList.toggle("hidden", next !== "regular");
+        if (next === "regular") { renderRegularCategories(); renderRegularResults(); }
+      });
+    }
+
+    document.getElementById("tab-beginner").addEventListener("click", () => setMode("beginner"));
+    document.getElementById("tab-regular").addEventListener("click", () => setMode("regular"));
+    document.getElementById("ios-back-btn").addEventListener("click", () => popBeginnerList(0));
+
+    const langMenu = document.getElementById("lang-menu");
+    document.getElementById("lang-toggle-btn").addEventListener("click", (e) => {
+      e.stopPropagation(); langMenu.classList.toggle("hidden");
+    });
+    document.addEventListener("click", () => { langMenu.classList.add("hidden"); });
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        langMenu.classList.add("hidden");
+        if (state.lang === btn.dataset.lang) return;
+        state.lang = btn.dataset.lang;
+        smoothViewSwap(() => {
+          renderChrome(); renderMatrix(); renderCurationList();
+          if (state.pushed || isSplitLayout()) renderBeginnerPushedView();
+          renderRegularCategories(); renderRegularResults();
+          if (sheetOpen) renderDetailSheet();
+        });
+      });
+    });
+
+
+    function toggleEasterEgg() {
+      state.proMode = !state.proMode;
+      if (state.pushed) popBeginnerList(0);
+      showToast(state.proMode ? I18N[state.lang].easterToastOn : I18N[state.lang].easterToastOff);
+      smoothViewSwap(() => { renderChrome(); renderMatrix(); });
+    }
+    document.getElementById("easter-egg-btn").addEventListener("click", toggleEasterEgg);
+    document.getElementById("logo-easter-btn").addEventListener("click", () => {
+      state.logoTaps++;
+      clearTimeout(state.logoTapTimer);
+      if (state.logoTaps >= 3) {
+        state.logoTaps = 0;
+        if (state.mode !== "beginner") setMode("beginner");
+        toggleEasterEgg();
+      } else { state.logoTapTimer = setTimeout(() => { state.logoTaps = 0; }, 900); }
+    });
+
+    document.getElementById("pro-beer-btn").addEventListener("click", () => {
+      state.selectedTile = "beer"; state.selectedProTitle = null; state.selectedCuration = null; state.selectedAbv = "all";
+      pushBeginnerList();
+    });
+
+    const searchInput = document.getElementById("regular-search");
+    const searchClear = document.getElementById("search-clear-btn");
+    searchInput.addEventListener("input", () => {
+      state.searchQuery = searchInput.value;
+      searchClear.classList.toggle("hidden", !state.searchQuery);
+      renderRegularResults();
+    });
+    searchClear.addEventListener("click", () => {
+      state.searchQuery = ""; searchInput.value = ""; searchClear.classList.add("hidden"); renderRegularResults();
+    });
+
+    document.getElementById("footer-quick-wave").addEventListener("click", () => showToast(I18N[state.lang].footerWaveToast));
+    document.getElementById("greeting-open-btn").addEventListener("click", () => document.getElementById("greeting-modal").classList.add("open"));
+    document.getElementById("greeting-close-btn").addEventListener("click", () => document.getElementById("greeting-modal").classList.remove("open"));
+    document.getElementById("greeting-modal").addEventListener("click", (e) => { if (e.target.id === "greeting-modal") e.target.classList.remove("open"); });
+    function openMenuPhotoModal(item) {
+      const url = NOTION_PHOTOS[item.id];
+      if (!url) return;
+      const t = I18N[state.lang];
+      const isKo = state.lang === "ko";
+      const modal = document.getElementById("menu-photo-modal");
+      const imgEl = document.getElementById("menu-photo-img");
+      const loadEl = document.getElementById("menu-photo-loading");
+      const errEl = document.getElementById("menu-photo-error");
+
+      document.getElementById("menu-photo-title").textContent = isKo ? item.nameKo : item.nameEn;
+      document.getElementById("menu-photo-sub").textContent = isKo ? item.nameEn : item.nameKo;
+      document.getElementById("menu-photo-close-text").textContent = t.close || "CLOSE";
+      loadEl.textContent = t.photoLoading;
+      errEl.textContent = t.photoError;
+
+      imgEl.classList.add("hidden");
+      errEl.classList.add("hidden");
+      loadEl.classList.remove("hidden");
+
+      imgEl.onload = () => {
+        loadEl.classList.add("hidden");
+        errEl.classList.add("hidden");
+        imgEl.classList.remove("hidden");
+      };
+      imgEl.onerror = () => {
+        loadEl.classList.add("hidden");
+        imgEl.classList.add("hidden");
+        errEl.classList.remove("hidden");
+      };
+      imgEl.alt = item.nameKo;
+      imgEl.src = url;
+
+      modal.setAttribute("aria-hidden", "false");
+      modal.classList.add("open");
+    }
+    function closeMenuPhotoModal() {
+      const modal = document.getElementById("menu-photo-modal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("menu-photo-close-btn").addEventListener("click", closeMenuPhotoModal);
+    document.getElementById("menu-photo-modal").addEventListener("click", (e) => { if (e.target.id === "menu-photo-modal") closeMenuPhotoModal(); });
+    document.getElementById("boss-card-close").addEventListener("click", () => document.getElementById("boss-card-overlay").classList.remove("open"));
+    document.getElementById("boss-card-overlay").addEventListener("click", (e) => { if (e.target.id === "boss-card-overlay") e.target.classList.remove("open"); });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeMenuPhotoModal();
+        document.getElementById("boss-card-overlay").classList.remove("open");
+        document.getElementById("greeting-modal").classList.remove("open");
+        if (sheetOpen) closeDetailSheet(0);
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderChrome();
+      renderMatrix();
+      renderCurationList();
+      renderBeginnerPushedView();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
