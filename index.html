@@ -548,9 +548,12 @@
       padding-left: 0.32em;
       text-transform: uppercase;
       background: linear-gradient(180deg, #FBF0CE 0%, #F3D999 45%, #D4AF37 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
+      -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 0 16px rgba(212, 175, 55, 0.30));
       white-space: nowrap;
+    }
+    @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+      .hero-title-2027, .greeting-title { color: #F3D999; -webkit-text-fill-color: #F3D999; background: none; }
     }
     .hero-count {
       margin-top: 9px;
@@ -602,7 +605,7 @@
       font-size: 22px;
       letter-spacing: 0.08em;
       background: linear-gradient(180deg, #FBF0CE 0%, #F3D999 45%, #D4AF37 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
+      -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
     }
     .greeting-divider { height: 1px; margin: 16px auto 0; max-width: 220px; background: linear-gradient(90deg, transparent, rgba(243,217,153,.55), transparent); }
     .greeting-body { margin: 16px auto 0; max-width: 300px; font-size: 13px; line-height: 1.85; color: var(--ink-2); }
