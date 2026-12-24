@@ -1208,10 +1208,10 @@
 };
 
     const MENU = [
-      { id: "beer-heineken", cat: "beer", nameKo: "하이네켄 생맥주", nameEn: "Heineken Draft", price: null, abv: "low", tags: ["beer", "soda", "light"], tint: "#d9b04c", badge: "유일한 생맥주", ingredients: "Heineken Draft", desc: { ko: "R.I.P에서 유일하게 만날 수 있는 시원하고 깔끔한 하이네켄 생맥주.", en: "Our exclusive crisp Heineken on tap.", es: "Exclusiva Heineken de barril, bien fría.", ja: "R.I.P唯一の生ビール。爽快なハイネケン。", zh: "R.I.P 唯一供应的冰爽顺滑喜力生啤。" } },
-      { id: "beer-cafri", cat: "beer", nameKo: "카프리 (병맥주)", nameEn: "Cafri Bottle", price: null, abv: "low", tags: ["beer", "light", "soda"], tint: "#e3c56b", badge: "병맥주", ingredients: "Bottled Lager", desc: { ko: "가볍고 청량하게 부담 없이 마시기 좋은 병맥주.", en: "Light and refreshing Korean bottled lager.", es: "Lager ligera y refrescante en botella.", ja: "軽快ですっきり飲みやすい瓶ビール。", zh: "清爽易饮的轻盈瓶装拉格啤酒。" } },
-      { id: "beer-guinness", cat: "beer", nameKo: "기네스 (병맥주)", nameEn: "Guinness Bottle", price: null, abv: "low", tags: ["beer", "bitter"], tint: "#6b4c3d", badge: "병맥주", ingredients: "Irish Dry Stout", desc: { ko: "묵직한 로스팅 맥아 향과 부드러운 거품의 흑맥주.", en: "Rich roasted malt notes with a smooth stout finish.", es: "Cerveza negra irlandesa con notas tostadas.", ja: "香ばしいロースト香とコク深いスタウト。", zh: "烘焙麦芽香气与绵密口感的爱尔兰黑啤。" } },
-      { id: "beer-kozel", cat: "beer", nameKo: "코젤 다크 (병맥주)", nameEn: "Kozel Dark Bottle", price: null, abv: "low", tags: ["beer", "sweet", "bitter"], tint: "#82543b", badge: "병맥주", ingredients: "Czech Dark Lager", desc: { ko: "은은한 캐러멜 단맛과 부드러운 목넘김의 체코 흑맥주.", en: "Smooth Czech dark lager with subtle caramel notes.", es: "Lager oscura checa con toque suave de caramelo.", ja: "ほのかなカラメルの甘みのチェコ黒ビール。", zh: "淡淡焦糖甜香、顺滑易饮的捷克黑啤。" } },
+      { id: "beer-heineken", cat: "beer", nameKo: "하이네켄 생맥주", nameEn: "Heineken Draft", price: null, abv: "low", tags: ["beer"], tint: "#d9b04c", badge: "유일한 생맥주", ingredients: "Heineken Draft", desc: { ko: "R.I.P에서 유일하게 만날 수 있는 시원하고 깔끔한 하이네켄 생맥주.", en: "Our exclusive crisp Heineken on tap.", es: "Exclusiva Heineken de barril, bien fría.", ja: "R.I.P唯一の生ビール。爽快なハイネケン。", zh: "R.I.P 唯一供应的冰爽顺滑喜力生啤。" } },
+      { id: "beer-cafri", cat: "beer", nameKo: "카프리 (병맥주)", nameEn: "Cafri Bottle", price: null, abv: "low", tags: ["beer"], tint: "#e3c56b", badge: "병맥주", ingredients: "Bottled Lager", desc: { ko: "가볍고 청량하게 부담 없이 마시기 좋은 병맥주.", en: "Light and refreshing Korean bottled lager.", es: "Lager ligera y refrescante en botella.", ja: "軽快ですっきり飲みやすい瓶ビール。", zh: "清爽易饮的轻盈瓶装拉格啤酒。" } },
+      { id: "beer-guinness", cat: "beer", nameKo: "기네스 (병맥주)", nameEn: "Guinness Bottle", price: null, abv: "low", tags: ["beer"], tint: "#6b4c3d", badge: "병맥주", ingredients: "Irish Dry Stout", desc: { ko: "묵직한 로스팅 맥아 향과 부드러운 거품의 흑맥주.", en: "Rich roasted malt notes with a smooth stout finish.", es: "Cerveza negra irlandesa con notas tostadas.", ja: "香ばしいロースト香とコク深いスタウト。", zh: "烘焙麦芽香气与绵密口感的爱尔兰黑啤。" } },
+      { id: "beer-kozel", cat: "beer", nameKo: "코젤 다크 (병맥주)", nameEn: "Kozel Dark Bottle", price: null, abv: "low", tags: ["beer"], tint: "#82543b", badge: "병맥주", ingredients: "Czech Dark Lager", desc: { ko: "은은한 캐러멜 단맛과 부드러운 목넘김의 체코 흑맥주.", en: "Smooth Czech dark lager with subtle caramel notes.", es: "Lager oscura checa con toque suave de caramelo.", ja: "ほのかなカラメルの甘みのチェコ黒ビール。", zh: "淡淡焦糖甜香、顺滑易饮的捷克黑啤。" } },
 
       { id: "hidden-grapefruit-mojito", cat: "hidden", nameKo: "자몽 모히또", nameEn: "Grapefruit Mojito", price: 12000, abv: "mid", tags: ["citrus", "soda", "light"], tint: "#d97575", badge: "히든 신메뉴", ingredients: "Rum, Grapefruit, Lime, Mint, Soda", note: "Bartender 실버가 일본 단골바에서 물어물어 가져온 레시피. 일본 특유의 심심함과 그 안에 들어있는 자몽, 라임, 민트의 향을 느껴보세요.", desc: { ko: "과하지 않은 깔끔함 속에 자몽·라임·민트 향이 피어나는 히든 신메뉴.", en: "Refined mojito recipe from a bar in Japan—grapefruit, lime, and mint.", es: "Receta secreta de Japón: pomelo, lima y menta.", ja: "シルバーが日本のバーから教わったレシピ。控えめな甘さに柑橘とミント。", zh: "调酒师 Silver 从日本常去酒吧请教来的隐藏配方，西柚青柠薄荷清香。" } },
 
@@ -1796,6 +1796,9 @@
         list = list.filter((m) => m.tags && m.tags.includes(state.selectedTile));
         title = state.selectedProTitle || (BEGINNER_TILES.find((x) => x.id === state.selectedTile)?.label[state.lang] || "");
       }
+
+      // Beer is shown only under the 생맥·병맥 tile; other tiles and curations stay cocktail-only.
+      if (state.selectedTile !== "beer") list = list.filter((m) => m.cat !== "beer");
 
       if (state.selectedAbv !== "all") list = list.filter((m) => m.abv === state.selectedAbv);
 
