@@ -266,9 +266,18 @@
     /* iPhone Home Screen Style 3x3 Squircle App Icon Grid */
     .app-icon-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 18px 12px;
       padding: 8px 16px 18px;
+    }
+    .app-icon-grid > .app-icon-item {
+      grid-column: span 2;
+    }
+    .app-icon-grid > .app-icon-item:nth-child(3n + 1):nth-last-child(2) {
+      grid-column: 2 / span 2;
+    }
+    .app-icon-grid > .app-icon-item:nth-child(3n + 2):last-child {
+      grid-column: 4 / span 2;
     }
     .app-icon-item {
       display: flex;
@@ -630,17 +639,6 @@
             <!-- 3x3 iPhone App-Icon Grid -->
             <div id="matrix-grid" class="app-icon-grid"></div>
 
-            <!-- Beer Quick Link (Only in Bartending Pro Mode) -->
-            <div id="pro-beer-shortcut" class="hidden border-b border-[var(--line)]">
-              <button id="pro-beer-btn" class="pressable w-full px-4 py-3 flex items-center justify-between text-xs text-[var(--ink-2)] hover:bg-[var(--bg-wood)]">
-                <span class="flex items-center gap-2">
-                  <i data-lucide="beer" class="w-4 h-4 text-[var(--season-ink)]"></i>
-                  <span id="pro-beer-text">생맥주(하이네켄) · 병맥주(카프리·기네스·코젤다크)</span>
-                </span>
-                <i data-lucide="chevron-right" class="w-4 h-4 text-[var(--ink-3)]"></i>
-              </button>
-            </div>
-
             <!-- Quiet R.I.P PICK List -->
             <div class="px-4 pt-5 pb-2">
               <span id="curation-section-title" class="text-[11px] font-display tracking-[0.14em] text-[var(--ink-3)] uppercase">— R.I.P PICK</span>
@@ -786,7 +784,6 @@
         easterBtnOn: "쉬운 취향",
         easterToastOn: "바텐더 시크릿 모드 (클래식 9분류)",
         easterToastOff: "쉬운 취향 보기로 돌아왔어요",
-        proBeerText: "생맥주(하이네켄) · 병맥주(카프리·기네스·코젤다크)",
         curationTitle: "— R.I.P PICK",
         backLabel: "뒤로",
         searchPlaceholder: "메뉴명, 베이스, 바텐더 검색",
@@ -838,7 +835,6 @@
         easterBtnOn: "Easy Taste",
         easterToastOn: "Bartender secret mode (9 classic modifiers)",
         easterToastOff: "Back to easy taste guide",
-        proBeerText: "Draft (Heineken) · Bottled (Cafri, Guinness, Kozel)",
         curationTitle: "— R.I.P PICK",
         backLabel: "Back",
         searchPlaceholder: "Search drink, spirit, bartender",
@@ -890,7 +886,6 @@
         easterBtnOn: "Sabores",
         easterToastOn: "Modo bartender (9 categorías clásicas)",
         easterToastOff: "De vuelta a sabores fáciles",
-        proBeerText: "Barril (Heineken) · Botella (Cafri, Guinness, Kozel)",
         curationTitle: "— R.I.P PICK",
         backLabel: "Atrás",
         searchPlaceholder: "Buscar cóctel, licor o bartender",
@@ -942,7 +937,6 @@
         easterBtnOn: "やさしい味",
         easterToastOn: "バーテンダー裏モード（クラシック9分類）",
         easterToastOff: "やさしい味カードに戻りました",
-        proBeerText: "生(ハイネケン)・瓶(カプリ・ギネス・コゼル)",
         curationTitle: "— R.I.P PICK",
         backLabel: "戻る",
         searchPlaceholder: "カクテル名・ベース酒検索",
@@ -994,7 +988,6 @@
         easterBtnOn: "通俗口味",
         easterToastOn: "调酒师彩蛋模式（经典9大分类）",
         easterToastOff: "已切回通俗口味",
-        proBeerText: "生啤(喜力)· 瓶装(Cafri·健力士·科泽尔黑啤)",
         curationTitle: "— R.I.P PICK",
         backLabel: "返回",
         searchPlaceholder: "搜索酒名、基酒或调酒师",
@@ -1050,8 +1043,7 @@
       { id: "light", icon: "feather", label: { ko: "가볍고 산뜻", en: "Light", es: "Ligero", ja: "軽め", zh: "轻盈微醺" }, sub: { ko: "입문 추천", en: "Easygoing", es: "Suave", ja: "初心者向け", zh: "新手友好" } },
       { id: "bitter", icon: "coffee", label: { ko: "묵직·쌉싸름", en: "Bitter", es: "Amargo", ja: "ほろ苦", zh: "微苦醇厚" }, sub: { ko: "네그로니", en: "Dry", es: "Seco", ja: "重厚", zh: "干爽醇厚" } },
       { id: "fruity", icon: "cherry", label: { ko: "과일·리큐르", en: "Fruity", es: "Frutal", ja: "フルーツ", zh: "果香利口" }, sub: { ko: "복숭아·열대", en: "Tropical", es: "Melocotón", ja: "ピーチ", zh: "蜜桃热带" } },
-      { id: "zero", icon: "cup-soda", label: { ko: "논알콜", en: "Zero Proof", es: "Sin Alcohol", ja: "ノンアル", zh: "无酒精" }, sub: { ko: "에이드", en: "Mocktail", es: "0%", ja: "エイド", zh: "特调果饮" } },
-      { id: "beer", icon: "beer", label: { ko: "생맥·병맥", en: "Beer", es: "Cerveza", ja: "ビール", zh: "生啤瓶啤" }, sub: { ko: "하이네켄 외", en: "Draft & Bottle", es: "Barril", ja: "ハイネケン", zh: "喜力健力士" } }
+      { id: "zero", icon: "cup-soda", label: { ko: "논알콜", en: "Zero Proof", es: "Sin Alcohol", ja: "ノンアル", zh: "无酒精" }, sub: { ko: "에이드", en: "Mocktail", es: "0%", ja: "エイド", zh: "特调果饮" } }
     ];
 
     const PRO_TILES = [
@@ -1070,7 +1062,6 @@
       { id: "all", label: { ko: "전체", en: "All", es: "Todo", ja: "すべて", zh: "全部" } },
       { id: "hidden", label: { ko: "히든 신메뉴", en: "Hidden", es: "Nuevo", ja: "隠し新", zh: "隐藏新品" } },
       { id: "rip_only", label: { ko: "R.I.P Only", en: "R.I.P Only", es: "Solo R.I.P", ja: "R.I.P限定", zh: "R.I.P 独家" } },
-      { id: "beer", label: { ko: "맥주", en: "Beer", es: "Cerveza", ja: "ビール", zh: "啤酒" } },
       { id: "gin", label: { ko: "진", en: "Gin", es: "Ginebra", ja: "ジン", zh: "金酒" } },
       { id: "rum", label: { ko: "럼", en: "Rum", es: "Ron", ja: "ラム", zh: "朗姆酒" } },
       { id: "tequila", label: { ko: "데낄라", en: "Tequila", es: "Tequila", ja: "テキーラ", zh: "龙舌兰" } },
@@ -1084,11 +1075,9 @@
     ];
 
     // =========================================================================
-    // 3. GROUNDED MENU DATA (R.I.P NOTION + USER BEER LIST)
+    // 3. GROUNDED MENU DATA (R.I.P NOTION)
     // =========================================================================
     const BADGES = {
-      "유일한 생맥주": { ko: "유일한 생맥주", en: "Draft Only", es: "Única de Barril", ja: "唯一の生ビール", zh: "唯一生啤" },
-      "병맥주": { ko: "병맥주", en: "Bottled Beer", es: "Botella", ja: "瓶ビール", zh: "瓶装啤酒" },
       "히든 신메뉴": { ko: "히든 신메뉴", en: "Hidden New", es: "Nuevo Oculto", ja: "隠し新メニュー", zh: "隐藏新品" },
       "창업주 고별작": { ko: "창업주 고별작", en: "Founder's Legacy", es: "Legado del Fundador", ja: "創業者シグネチャー", zh: "创始人收官作" },
       "도수 높음": { ko: "도수 높음", en: "High ABV", es: "Alta Graduación", ja: "高アルコール", zh: "高酒精度" },
@@ -1208,11 +1197,6 @@
 };
 
     const MENU = [
-      { id: "beer-heineken", cat: "beer", nameKo: "하이네켄 생맥주", nameEn: "Heineken Draft", price: null, abv: "low", tags: ["beer"], tint: "#d9b04c", badge: "유일한 생맥주", ingredients: "Heineken Draft", desc: { ko: "R.I.P에서 유일하게 만날 수 있는 시원하고 깔끔한 하이네켄 생맥주.", en: "Our exclusive crisp Heineken on tap.", es: "Exclusiva Heineken de barril, bien fría.", ja: "R.I.P唯一の生ビール。爽快なハイネケン。", zh: "R.I.P 唯一供应的冰爽顺滑喜力生啤。" } },
-      { id: "beer-cafri", cat: "beer", nameKo: "카프리 (병맥주)", nameEn: "Cafri Bottle", price: null, abv: "low", tags: ["beer"], tint: "#e3c56b", badge: "병맥주", ingredients: "Bottled Lager", desc: { ko: "가볍고 청량하게 부담 없이 마시기 좋은 병맥주.", en: "Light and refreshing Korean bottled lager.", es: "Lager ligera y refrescante en botella.", ja: "軽快ですっきり飲みやすい瓶ビール。", zh: "清爽易饮的轻盈瓶装拉格啤酒。" } },
-      { id: "beer-guinness", cat: "beer", nameKo: "기네스 (병맥주)", nameEn: "Guinness Bottle", price: null, abv: "low", tags: ["beer"], tint: "#6b4c3d", badge: "병맥주", ingredients: "Irish Dry Stout", desc: { ko: "묵직한 로스팅 맥아 향과 부드러운 거품의 흑맥주.", en: "Rich roasted malt notes with a smooth stout finish.", es: "Cerveza negra irlandesa con notas tostadas.", ja: "香ばしいロースト香とコク深いスタウト。", zh: "烘焙麦芽香气与绵密口感的爱尔兰黑啤。" } },
-      { id: "beer-kozel", cat: "beer", nameKo: "코젤 다크 (병맥주)", nameEn: "Kozel Dark Bottle", price: null, abv: "low", tags: ["beer"], tint: "#82543b", badge: "병맥주", ingredients: "Czech Dark Lager", desc: { ko: "은은한 캐러멜 단맛과 부드러운 목넘김의 체코 흑맥주.", en: "Smooth Czech dark lager with subtle caramel notes.", es: "Lager oscura checa con toque suave de caramelo.", ja: "ほのかなカラメルの甘みのチェコ黒ビール。", zh: "淡淡焦糖甜香、顺滑易饮的捷克黑啤。" } },
-
       { id: "hidden-grapefruit-mojito", cat: "hidden", nameKo: "자몽 모히또", nameEn: "Grapefruit Mojito", price: 12000, abv: "mid", tags: ["citrus", "soda", "light"], tint: "#d97575", badge: "히든 신메뉴", ingredients: "Rum, Grapefruit, Lime, Mint, Soda", note: "Bartender 실버가 일본 단골바에서 물어물어 가져온 레시피. 일본 특유의 심심함과 그 안에 들어있는 자몽, 라임, 민트의 향을 느껴보세요.", desc: { ko: "과하지 않은 깔끔함 속에 자몽·라임·민트 향이 피어나는 히든 신메뉴.", en: "Refined mojito recipe from a bar in Japan—grapefruit, lime, and mint.", es: "Receta secreta de Japón: pomelo, lima y menta.", ja: "シルバーが日本のバーから教わったレシピ。控えめな甘さに柑橘とミント。", zh: "调酒师 Silver 从日本常去酒吧请教来的隐藏配方，西柚青柠薄荷清香。" } },
 
       { id: "rip-dontcry", cat: "rip_only", nameKo: "울지마요", nameEn: "Don't Cry", price: 8000, abv: "mid", tags: ["sweet", "fruity", "light"], tint: "#4da3ff", bartender: "TERRY", ingredients: "R.I.P Signature Recipe", desc: { ko: "테리 바텐더의 따뜻한 위로가 담긴 R.I.P 시그니처.", en: "Terry's comforting house signature.", es: "Cóctel de autor de Terry.", ja: "テリー考案の優しいR.I.Pシグネチャー。", zh: "调酒师 Terry 打造的温暖招牌特调。" } },
@@ -1650,7 +1634,6 @@
       document.getElementById("matrix-caption").textContent = t.matrixCaption;
       document.getElementById("easter-egg-label").textContent = state.proMode ? t.easterBtnOn : t.easterBtn;
       document.getElementById("easter-egg-btn").style.color = state.proMode ? "var(--blue)" : "var(--ink-3)";
-      document.getElementById("pro-beer-text").textContent = t.proBeerText;
       document.getElementById("curation-section-title").textContent = t.curationTitle;
       document.getElementById("ios-back-label").textContent = t.backLabel;
 
@@ -1673,7 +1656,6 @@
 
     function renderMatrix() {
       const grid = document.getElementById("matrix-grid");
-      document.getElementById("pro-beer-shortcut").classList.toggle("hidden", !state.proMode);
 
       if (!state.proMode) {
         grid.innerHTML = BEGINNER_TILES.map((tile) => {
@@ -1796,9 +1778,6 @@
         list = list.filter((m) => m.tags && m.tags.includes(state.selectedTile));
         title = state.selectedProTitle || (BEGINNER_TILES.find((x) => x.id === state.selectedTile)?.label[state.lang] || "");
       }
-
-      // Beer is shown only under the 생맥·병맥 tile; other tiles and curations stay cocktail-only.
-      if (state.selectedTile !== "beer") list = list.filter((m) => m.cat !== "beer");
 
       if (state.selectedAbv !== "all") list = list.filter((m) => m.abv === state.selectedAbv);
 
@@ -2031,11 +2010,6 @@
         if (state.mode !== "beginner") setMode("beginner");
         toggleEasterEgg();
       } else { state.logoTapTimer = setTimeout(() => { state.logoTaps = 0; }, 900); }
-    });
-
-    document.getElementById("pro-beer-btn").addEventListener("click", () => {
-      state.selectedTile = "beer"; state.selectedProTitle = null; state.selectedCuration = null; state.selectedAbv = "all";
-      pushBeginnerList();
     });
 
     const searchInput = document.getElementById("regular-search");
